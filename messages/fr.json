@@ -396,6 +396,29 @@
             "reusable_ideas": "Quelles idées sont réutilisables dans votre travail ?",
             "open_questions": "Quelles questions restent sans réponse ?"
           }
+        },
+        "annotations": {
+          "categories": {
+            "problem": "Problème",
+            "discovery": "Découverte",
+            "concept": "À approfondir",
+            "definition": "Définition",
+            "idea": "Idée originale"
+          },
+          "kindLabels": {
+            "highlight": "surlignage",
+            "note": "note",
+            "capture": "capture"
+          },
+          "noteLabel": "Note",
+          "notePlaceholder": "Votre annotation…",
+          "saveLabel": "Enregistrer",
+          "cancelLabel": "Annuler",
+          "deleteLabel": "Supprimer",
+          "captureLabel": "Capture",
+          "captureHintLabel": "Dessinez un rectangle sur la page pour capturer une zone.",
+          "captureCategoryLabel": "Catégorie de la capture",
+          "openCaptureLabel": "Ouvrir la capture"
         }
       }
     },

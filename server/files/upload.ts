@@ -31,7 +31,7 @@ export type FileStore = {
   usedBytes(userId: string): Promise<number>;
   quotaBytes(userId: string): Promise<number>;
   listPaths(userId: string): Promise<string[]>;
-  upload(path: string, bytes: Uint8Array): Promise<void>;
+  upload(path: string, bytes: Uint8Array, contentType?: string): Promise<void>;
   remove(path: string): Promise<void>;
   signedUrl(path: string, expiresInSeconds: number): Promise<string>;
 };
@@ -311,8 +311,8 @@ export function createSupabaseFileStore(supabase: SupabaseClient): FileStore {
       return typeof quota === "number" && quota > 0 ? quota : DEFAULT_QUOTA_BYTES;
     },
 
-    async upload(path, bytes) {
-      const { error } = await bucket.upload(path, bytes, { contentType: "application/pdf", upsert: false });
+    async upload(path, bytes, contentType = "application/pdf") {
+      const { error } = await bucket.upload(path, bytes, { contentType, upsert: false });
 
       if (error) {
         throw error;

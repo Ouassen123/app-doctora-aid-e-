@@ -396,6 +396,29 @@
             "reusable_ideas": "Which ideas are reusable in your work?",
             "open_questions": "Which questions remain unanswered?"
           }
+        },
+        "annotations": {
+          "categories": {
+            "problem": "Problem",
+            "discovery": "Discovery",
+            "concept": "To deepen",
+            "definition": "Definition",
+            "idea": "Original idea"
+          },
+          "kindLabels": {
+            "highlight": "highlight",
+            "note": "note",
+            "capture": "capture"
+          },
+          "noteLabel": "Note",
+          "notePlaceholder": "Your annotation…",
+          "saveLabel": "Save",
+          "cancelLabel": "Cancel",
+          "deleteLabel": "Delete",
+          "captureLabel": "Capture",
+          "captureHintLabel": "Draw a rectangle on the page to capture an area.",
+          "captureCategoryLabel": "Capture category",
+          "openCaptureLabel": "Open capture"
         }
       }
     },

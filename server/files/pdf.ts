@@ -35,6 +35,12 @@ export function isUserFilePath(userId: string, path: string | null | undefined):
   return parts.length === 2 && parts[0] === userStoragePrefix(userId) && UUID_SEGMENT.test(parts[1].replace(/\.pdf$/i, "")) && parts[1].toLowerCase().endsWith(".pdf");
 }
 
+// Variante large pour tout objet possédé (captures incluses) :
+// préfixe user_{uid}/ strict, pas de traversal — utilisé avant remove().
+export function isOwnedStoragePath(userId: string, path: string | null | undefined): path is string {
+  return typeof path === "string" && path.startsWith(`${userStoragePrefix(userId)}/`) && !path.includes("..") && !path.includes("//");
+}
+
 export type QuotaCheck = {
   allowed: boolean;
   quotaBytes: number;

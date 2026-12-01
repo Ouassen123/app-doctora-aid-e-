@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { PdfViewer } from "@/components/pdf-viewer";
+import { PdfViewer, type AnnotateInput } from "@/components/pdf-viewer";
+import type { AnnotationCategory, AnnotationRow, Rect } from "@/server/reading/annotations";
 import type { ReadingCopy } from "@/shared/types";
 
 type ProgressState = {
@@ -31,6 +32,7 @@ export function ReadingWorkspace({ articleId, articleTitle, fileUrl, copy, panel
   const [progress, setProgress] = useState<ProgressState>(null);
   const [loaded, setLoaded] = useState(false);
   const [pendingPage, setPendingPage] = useState<number | null>(null);
+  const [annotations, setAnnotations] = useState<AnnotationRow[]>([]);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -41,6 +43,7 @@ export function ReadingWorkspace({ articleId, articleTitle, fileUrl, copy, panel
       .then((data) => {
         if (!cancelled) {
           setProgress(data.progress ?? null);
+          setPendingPage(data.progress?.lastPage ?? 1);
           setLoaded(true);
         }
       })
@@ -54,6 +57,72 @@ export function ReadingWorkspace({ articleId, articleTitle, fileUrl, copy, panel
       cancelled = true;
     };
   }, [articleId]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch(`/api/reading/${articleId}/annotations`)
+      .then((r) => (r.ok ? r.json() : { annotations: [] }))
+      .then((data) => {
+        if (!cancelled) {
+          setAnnotations(data.annotations ?? []);
+        }
+      })
+      .catch(() => undefined);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [articleId]);
+
+  const onAnnotate = useCallback(
+    async (input: AnnotateInput): Promise<AnnotationRow | null> => {
+      const response = await fetch(`/api/reading/${articleId}/annotations`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input),
+      }).catch(() => null);
+
+      if (!response?.ok) {
+        return null;
+      }
+
+      const data = await response.json();
+      const row = data.annotation as AnnotationRow;
+      setAnnotations((prev) => [...prev, row]);
+
+      return row;
+    },
+    [articleId],
+  );
+
+  const onDeleteAnnotation = useCallback(
+    (id: string) => {
+      setAnnotations((prev) => prev.filter((a) => a.id !== id));
+      void fetch(`/api/reading/${articleId}/annotations/${id}`, { method: "DELETE" }).catch(() => undefined);
+    },
+    [articleId],
+  );
+
+  const onCapture = useCallback(
+    (blob: Blob, rect: Rect, category: AnnotationCategory) => {
+      const form = new FormData();
+      form.append("file", blob, "capture.png");
+      form.append("page", String(pendingPage ?? progress?.lastPage ?? 1));
+      form.append("category", category);
+      form.append("geometry", JSON.stringify({ point: { x: rect.x, y: rect.y } }));
+
+      void fetch(`/api/reading/${articleId}/captures`, { method: "POST", body: form })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data?.annotation) {
+            setAnnotations((prev) => [...prev, data.annotation as AnnotationRow]);
+          }
+        })
+        .catch(() => undefined);
+    },
+    [articleId, pendingPage, progress?.lastPage],
+  );
 
   const scheduleSave = useCallback(
     (lastPage: number, pageCount?: number | null) => {
@@ -174,6 +243,11 @@ export function ReadingWorkspace({ articleId, articleTitle, fileUrl, copy, panel
                 onPageChange={onPageChange}
                 onDocumentReady={onDocumentReady}
                 copy={copy.viewer}
+                annotations={annotations}
+                onAnnotate={onAnnotate}
+                onDeleteAnnotation={onDeleteAnnotation}
+                onCapture={onCapture}
+                annotationCopy={copy.annotations}
               />
             ) : (
               <div className="flex h-full items-center justify-center p-6">

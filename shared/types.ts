@@ -297,6 +297,20 @@ export type AnalysisCopy = {
   questions: Record<string, string>;
 };
 
+export type AnnotationUiCopy = {
+  categories: Record<string, string>;
+  kindLabels: Record<string, string>;
+  noteLabel: string;
+  notePlaceholder: string;
+  saveLabel: string;
+  cancelLabel: string;
+  deleteLabel: string;
+  captureLabel: string;
+  captureHintLabel: string;
+  captureCategoryLabel: string;
+  openCaptureLabel: string;
+};
+
 export type ReadingStatusCopy = {
   labels: Record<"not_started" | "in_progress" | "finished", string>;
   startLabel: string;
@@ -317,6 +331,7 @@ export type ReadingCopy = {
   viewer: PdfViewerCopy;
   status: ReadingStatusCopy;
   analysis: AnalysisCopy;
+  annotations: AnnotationUiCopy;
 };
 
 export type DeleteAccountCopy = {

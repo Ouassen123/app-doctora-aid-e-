@@ -55,8 +55,8 @@ development_status:
   3-1-viewer-pdf-en-vue-split: review
   3-2-position-sauvegardée-reprise-et-statut: review
   3-3-fiche-d-analyse-les-10-questions-et-la-complétion-manuelle: review
-  3-4-surlignage-sémantique-annotations-et-captures: backlog
-  3-5-lecture-mobile-tiroir-de-fiche: backlog
+  3-4-surlignage-sémantique-annotations-et-captures: review
+  3-5-lecture-mobile-tiroir-de-fiche: review
   epic-3-retrospective: optional
 
   epic-4: backlog
