@@ -244,6 +244,7 @@ export type LibraryListCopy = {
 
 export type LibraryDetailCopy = {
   backLabel: string;
+  readLabel: string;
   notFoundLabel: string;
   authorsLabel: string;
   noAuthorsLabel: string;
@@ -271,6 +272,25 @@ export type LibraryDetailCopy = {
   thesisMatchLabel: string;
   inTitleLabel: string;
   inAbstractLabel: string;
+};
+
+export type PdfViewerCopy = {
+  loadingLabel: string;
+  errorLabel: string;
+  pageLabel: string;
+  prevLabel: string;
+  nextLabel: string;
+  zoomInLabel: string;
+  zoomOutLabel: string;
+};
+
+export type ReadingCopy = {
+  backLabel: string;
+  noPdfLabel: string;
+  fileErrorLabel: string;
+  panelTitle: string;
+  analysisSoonLabel: string;
+  viewer: PdfViewerCopy;
 };
 
 export type DeleteAccountCopy = {

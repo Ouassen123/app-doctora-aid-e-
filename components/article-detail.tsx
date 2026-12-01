@@ -89,9 +89,14 @@ export function ArticleDetail({ article, authors, relevance, copy }: ArticleDeta
 
   return (
     <section className="space-y-6">
-      <Link href="/bibliotheque" className="inline-block text-xs font-semibold text-[var(--accent)] transition hover:opacity-80">
-        {copy.backLabel}
-      </Link>
+      <div className="flex items-center justify-between gap-3">
+        <Link href="/bibliotheque" className="inline-block text-xs font-semibold text-[var(--accent)] transition hover:opacity-80">
+          {copy.backLabel}
+        </Link>
+        <Link href={`/lecture/${article.id}`} className="rounded-full bg-[var(--accent)] px-5 py-2 text-xs font-bold text-[var(--accent-contrast)] transition hover:opacity-90">
+          {copy.readLabel}
+        </Link>
+      </div>
 
       <div className="panel space-y-5 p-5 sm:p-6">
         <h1 className="text-2xl font-semibold leading-tight tracking-tight">{article.title}</h1>

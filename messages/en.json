@@ -52,7 +52,12 @@
       "firstNameLabel": "First name",
       "lastNameLabel": "Last name",
       "yearLabel": "Doctoral year",
-      "yearOptions": ["1", "2", "3", "4"],
+      "yearOptions": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
       "emailLabel": "Email address",
       "passwordLabel": "Password",
       "submitLabel": "Create my account",
@@ -80,7 +85,14 @@
     "thesisLabel": "Thesis topic",
     "thesisPlaceholder": "Your thesis title",
     "yearLabel": "Doctoral year",
-    "yearOptions": ["1", "2", "3", "4", "5", "6"],
+    "yearOptions": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
     "universityLabel": "University",
     "laboratoryLabel": "Laboratory",
     "timezoneLabel": "Timezone",
@@ -312,7 +324,8 @@
         "keywordMatchLabel": "Matching thesis keyword: {term}",
         "thesisMatchLabel": "Matching thesis title term: {term}",
         "inTitleLabel": "in title",
-        "inAbstractLabel": "in abstract"
+        "inAbstractLabel": "in abstract",
+        "readLabel": "Read / Analyze"
       }
     },
     "lecture": {
@@ -331,7 +344,23 @@
         "What is useful for my thesis?",
         "What ideas can I reuse?",
         "What questions remain unanswered?"
-      ]
+      ],
+      "reading": {
+        "backLabel": "← Library",
+        "noPdfLabel": "This article has no imported PDF.",
+        "fileErrorLabel": "Could not load the file.",
+        "panelTitle": "Analysis sheet",
+        "analysisSoonLabel": "The 10 analysis questions arrive next story — the sheet will live in this panel.",
+        "viewer": {
+          "loadingLabel": "Loading PDF…",
+          "errorLabel": "The PDF could not be loaded.",
+          "pageLabel": "Page",
+          "prevLabel": "Previous page",
+          "nextLabel": "Next page",
+          "zoomInLabel": "Zoom in",
+          "zoomOutLabel": "Zoom out"
+        }
+      }
     },
     "notebook": {
       "eyebrow": "Notebook",
