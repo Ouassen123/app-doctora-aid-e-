@@ -291,6 +291,29 @@ export type NoteExtrasCopy = {
   unlinkLabel: string;
 };
 
+export type DailyPlanCopy = {
+  recoTitle: string;
+  statsTitle: string;
+  startLabel: string;
+  postponeLabel: string;
+  completeLabel: string;
+  doneLabel: string;
+  allDoneLabel: string;
+  noRecoLabel: string;
+  todayLabel: string;
+  weekLabel: string;
+  streakLabel: string;
+  inProgressLabel: string;
+  editGoalsLabel: string;
+  dailyGoalLabel: string;
+  weeklyGoalLabel: string;
+  saveLabel: string;
+  resumeLabel: string;
+  inTitleLabel: string;
+  inAbstractLabel: string;
+  priorityLabels: Record<string, string>;
+};
+
 export type NotebookCopy = {
   newLabel: string;
   untitledLabel: string;

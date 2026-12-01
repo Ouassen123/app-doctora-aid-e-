@@ -197,7 +197,39 @@
           "value": "0 jour",
           "detail": "La régularité reste l'indicateur de progression central."
         }
-      ]
+      ],
+      "planner": {
+        "recoTitle": "Recommandation du jour",
+        "statsTitle": "Objectifs & indicateurs",
+        "startLabel": "Démarrer",
+        "postponeLabel": "Reporter",
+        "completeLabel": "Compléter",
+        "doneLabel": "Plan du jour complété.",
+        "allDoneLabel": "Plus rien à lire — belle journée de travail.",
+        "noRecoLabel": "Aucune recommandation — votre bibliothèque est vide ou tout est analysé.",
+        "todayLabel": "Aujourd'hui",
+        "weekLabel": "Cette semaine",
+        "streakLabel": "Série (jours)",
+        "inProgressLabel": "En cours",
+        "editGoalsLabel": "Modifier",
+        "dailyGoalLabel": "Objectif/jour",
+        "weeklyGoalLabel": "Objectif/semaine",
+        "saveLabel": "Enregistrer",
+        "resumeLabel": "reprise de lecture",
+        "inTitleLabel": "dans le titre",
+        "inAbstractLabel": "dans le résumé",
+        "priorityLabels": {
+          "essential": "ESSENTIEL",
+          "very_relevant": "TRÈS PERTINENT",
+          "complementary": "COMPLÉMENTAIRE",
+          "advanced_research": "RECHERCHE AVANCÉE"
+        },
+        "recentNotesTitle": "Dernières notes",
+        "inProgressTitle": "Lectures en cours",
+        "resumeReadingLabel": "Reprendre",
+        "pageLabel": "page",
+        "emptyLabel": "Rien ici pour l'instant."
+      }
     },
     "bibliotheque": {
       "eyebrow": "Bibliothèque",

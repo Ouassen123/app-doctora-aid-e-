@@ -68,10 +68,10 @@ development_status:
   epic-4-retrospective: optional
 
   epic-5: backlog
-  5-1-objectifs-configurables-et-indicateurs: backlog
-  5-2-moteur-de-recommandation-v1-et-épinglage-quotidien: backlog
-  5-3-plan-du-jour-démarrer-reporter-compléter: backlog
-  5-4-activité-récente-et-dashboard-assemblé: backlog
+  5-1-objectifs-configurables-et-indicateurs: review
+  5-2-moteur-de-recommandation-v1-et-épinglage-quotidien: review
+  5-3-plan-du-jour-démarrer-reporter-compléter: review
+  5-4-activité-récente-et-dashboard-assemblé: review
   epic-5-retrospective: optional
 
   epic-6: backlog

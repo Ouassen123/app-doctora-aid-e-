@@ -197,7 +197,39 @@
           "value": "0 days",
           "detail": "Regularity remains the main progress signal."
         }
-      ]
+      ],
+      "planner": {
+        "recoTitle": "Today's recommendation",
+        "statsTitle": "Goals & indicators",
+        "startLabel": "Start",
+        "postponeLabel": "Postpone",
+        "completeLabel": "Complete",
+        "doneLabel": "Daily plan completed.",
+        "allDoneLabel": "Nothing left to read — great work today.",
+        "noRecoLabel": "No recommendation — your library is empty or all analyzed.",
+        "todayLabel": "Today",
+        "weekLabel": "This week",
+        "streakLabel": "Streak (days)",
+        "inProgressLabel": "In progress",
+        "editGoalsLabel": "Edit",
+        "dailyGoalLabel": "Goal/day",
+        "weeklyGoalLabel": "Goal/week",
+        "saveLabel": "Save",
+        "resumeLabel": "resume reading",
+        "inTitleLabel": "in title",
+        "inAbstractLabel": "in abstract",
+        "priorityLabels": {
+          "essential": "ESSENTIAL",
+          "very_relevant": "VERY RELEVANT",
+          "complementary": "COMPLEMENTARY",
+          "advanced_research": "ADVANCED RESEARCH"
+        },
+        "recentNotesTitle": "Recent notes",
+        "inProgressTitle": "Readings in progress",
+        "resumeReadingLabel": "Resume",
+        "pageLabel": "page",
+        "emptyLabel": "Nothing here yet."
+      }
     },
     "bibliotheque": {
       "eyebrow": "Library",

@@ -3,9 +3,15 @@ import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
 import { AutosaveIndicator } from "@/components/autosave-indicator";
 import { BadgeIA } from "@/components/badge-ia";
-import { StatCard } from "@/components/stat-card";
+import { DailyPlan } from "@/components/daily-plan";
 import { loadMessages } from "@/server/i18n";
-import { loadShellCopy } from "@/server/profile";
+import { createNoteRepository } from "@/server/notes/notes";
+import { createCandidatesProvider } from "@/server/planner/candidates";
+import { createDailyRecoRepository, ensureDailyRecommendation } from "@/server/planner/recommendations";
+import { computeStats, createStatsRepository } from "@/server/planner/stats";
+import { getDoctoralProfile, loadShellCopy } from "@/server/profile";
+import { createArticleRepository } from "@/server/library/repo";
+import { createSupabaseServerClient } from "@/server/supabase/server";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +21,57 @@ export default async function DashboardPage() {
   const page = messages.pages.dashboard;
   const quickLinks = shell.nav.filter((item) => item.key !== "dashboard").slice(0, 4);
   const keywords = shell.profile.keywords.slice(0, 6);
+
+  // Données réelles du plan du jour (FR-8/9/11/30) — échoue doucement si non
+  // authentifié (le shell redirige de toute façon, mais on garde les fallbacks).
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  let stats = { analyzedToday: 0, analyzedThisWeek: 0, inProgress: 0, dailyGoal: 1, weeklyGoal: 5, streak: 0 };
+  let reco: { articleId: string; title: string; justification: import("@/server/recommender/v1").RecommendationJustification[] } | null = null;
+  let recentNotes: { id: string; title: string; updatedAt: string }[] = [];
+  let inProgressReadings: { articleId: string; title: string; lastPage: number; pageCount: number | null }[] = [];
+
+  if (user) {
+    const profile = await getDoctoralProfile();
+    const statsRepo = createStatsRepository(supabase);
+    const [analyzedDates, inProgressCount, goals, notes, progressRows] = await Promise.all([
+      statsRepo.analyzedDates(user.id),
+      statsRepo.inProgressCount(user.id),
+      statsRepo.goals(user.id),
+      createNoteRepository(supabase).list(user.id).catch(() => []),
+      supabase.from("article_reading_progress").select("article_id, last_page, page_count").eq("user_id", user.id).eq("status", "in_progress").order("last_activity_at", { ascending: false }).limit(5),
+    ]);
+
+    stats = computeStats({ analyzedDates, inProgress: inProgressCount, dailyGoal: goals.dailyGoal, weeklyGoal: goals.weeklyGoal, today: new Date().toISOString() });
+
+    const recommendation = await ensureDailyRecommendation({
+      repo: createDailyRecoRepository(supabase),
+      candidates: createCandidatesProvider(supabase),
+      userId: user.id,
+      day: new Date().toISOString().slice(0, 10),
+      thesisTitle: profile?.thesisTitle,
+      keywords: profile?.keywords,
+    }).catch(() => null);
+
+    const articles = createArticleRepository(supabase);
+    const recoArticle = recommendation ? await articles.findById(recommendation.articleId, user.id) : null;
+
+    reco = recommendation && recoArticle ? { articleId: recommendation.articleId, title: recoArticle.title, justification: recommendation.justification } : null;
+    recentNotes = notes.slice(0, 5).map((n) => ({ id: n.id, title: n.title, updatedAt: n.updatedAt }));
+
+    const progressData = (progressRows.data ?? []) as { article_id: string; last_page: number; page_count: number | null }[];
+    inProgressReadings = (
+      await Promise.all(
+        progressData.map(async (p) => {
+          const article = await articles.findById(p.article_id, user.id);
+          return article ? { articleId: p.article_id, title: article.title, lastPage: p.last_page, pageCount: p.page_count } : null;
+        }),
+      )
+    ).filter(Boolean) as { articleId: string; title: string; lastPage: number; pageCount: number | null }[];
+  }
 
   return (
     <AppShell copy={shell} activeRouteKey="dashboard">
@@ -122,74 +179,58 @@ export default async function DashboardPage() {
           </section>
         </div>
 
-        <div className="grid gap-4 xl:grid-cols-3">
-          {page.kpis.map((kpi) => (
-            <StatCard key={kpi.label} label={kpi.label} value={kpi.value} detail={kpi.detail} />
-          ))}
-        </div>
+        <DailyPlan initialReco={reco} stats={stats} copy={page.planner} />
 
         <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
           <section className="panel space-y-5 p-6">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--muted)]">Aujourd'hui</p>
-                <h2 className="mt-1 text-xl font-semibold">Objectif de lecture</h2>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--muted)]">Activité récente</p>
+                <h2 className="mt-1 text-xl font-semibold">{page.planner.recentNotesTitle}</h2>
               </div>
-              <BadgeIA>Suggestion IA du jour</BadgeIA>
+              <BadgeIA>{shell.profile.verification}</BadgeIA>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface-soft)] p-4">
-                <p className="text-sm font-medium text-[var(--muted)]">Article recommandé</p>
-                <p className="mt-2 text-lg font-semibold text-[var(--text)]">À calculer</p>
-                <p className="mt-2 text-sm leading-6 text-[var(--muted)]">La première recommandation du jour sera épinglée pour garantir la cohérence avec les rappels.</p>
-              </div>
-              <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface-soft)] p-4">
-                <p className="text-sm font-medium text-[var(--muted)]">First Paper</p>
-                <p className="mt-2 text-lg font-semibold text-[var(--text)]">0 / 15 étapes</p>
-                <p className="mt-2 text-sm leading-6 text-[var(--muted)]">Le parcours de publication démarre après la validation du socle.</p>
-              </div>
-            </div>
-            <div className="grid gap-3 rounded-[1.5rem] border border-[var(--line)] bg-[var(--surface-soft)] p-4 sm:grid-cols-3">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">Priorité</p>
-                <p className="mt-2 text-sm font-medium text-[var(--text)]">Lecture quotidienne</p>
-              </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">Validation</p>
-                <p className="mt-2 text-sm font-medium text-[var(--text)]">Analyse manuelle requise</p>
-              </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">Rappels</p>
-                <p className="mt-2 text-sm font-medium text-[var(--text)]">Alignés sur le fuseau</p>
-              </div>
-            </div>
+            <ul className="space-y-2">
+              {recentNotes.length === 0 ? (
+                <li className="text-sm text-[var(--muted)]">{page.planner.emptyLabel}</li>
+              ) : (
+                recentNotes.map((note) => (
+                  <li key={note.id}>
+                    <Link href="/notebook" className="flex items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] px-3 py-2.5 text-sm transition hover:border-[var(--accent)]">
+                      <span className="min-w-0 flex-1 truncate font-semibold">{note.title || "—"}</span>
+                      <span className="shrink-0 text-xs text-[var(--muted)]">{new Date(note.updatedAt).toLocaleDateString()}</span>
+                    </Link>
+                  </li>
+                ))
+              )}
+            </ul>
           </section>
 
           <section className="panel flex flex-col gap-4 p-6">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--muted)]">État rapide</p>
-                <h2 className="mt-1 text-xl font-semibold">Flux utilisateur</h2>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--muted)]">Reprise</p>
+                <h2 className="mt-1 text-xl font-semibold">{page.planner.inProgressTitle}</h2>
               </div>
               <AutosaveIndicator label="Flux synchronisé" />
             </div>
-            <div className="space-y-3">
-              <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface-soft)] p-4">
-                <p className="text-sm font-medium text-[var(--muted)]">Lecture du jour</p>
-                <p className="mt-2 text-base font-semibold text-[var(--text)]">Un article à lire</p>
-                <p className="mt-2 text-sm leading-6 text-[var(--muted)]">L'objectif reste configurable au niveau du profil.</p>
-              </div>
-              <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface-soft)] p-4">
-                <p className="text-sm font-medium text-[var(--muted)]">Analyse structurée</p>
-                <p className="mt-2 text-base font-semibold text-[var(--text)]">10 questions à compléter</p>
-                <p className="mt-2 text-sm leading-6 text-[var(--muted)]">Chaque réponse doit être renseignée ou marquée N/A.</p>
-              </div>
-              <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface-soft)] p-4">
-                <p className="text-sm font-medium text-[var(--muted)]">Navigation</p>
-                <p className="mt-2 text-base font-semibold text-[var(--text)]">Accès direct aux modules</p>
-                <p className="mt-2 text-sm leading-6 text-[var(--muted)]">Le shell et les liens rapides restent synchronisés avec la structure de l'application.</p>
-              </div>
-            </div>
+            <ul className="space-y-2">
+              {inProgressReadings.length === 0 ? (
+                <li className="text-sm text-[var(--muted)]">{page.planner.emptyLabel}</li>
+              ) : (
+                inProgressReadings.map((r) => (
+                  <li key={r.articleId}>
+                    <Link href={`/lecture/${r.articleId}`} className="flex items-center justify-between gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface-soft)] px-3 py-2.5 text-sm transition hover:border-[var(--accent)]">
+                      <span className="min-w-0 flex-1 truncate font-semibold">{r.title}</span>
+                      <span className="shrink-0 text-xs text-[var(--muted)]">
+                        {page.planner.resumeReadingLabel} · {page.planner.pageLabel} {r.lastPage}
+                        {r.pageCount ? `/${r.pageCount}` : ""}
+                      </span>
+                    </Link>
+                  </li>
+                ))
+              )}
+            </ul>
           </section>
         </div>
       </section>
