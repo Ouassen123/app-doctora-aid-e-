@@ -13,4 +13,6 @@ export const appEnv = {
   supabaseAnonKey: () => requireEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
   supabaseServiceRoleKey: () => requireEnv("SUPABASE_SERVICE_ROLE_KEY"),
   siteUrl: () => process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  contactEmail: () => process.env.CONTACT_EMAIL ?? "doctoral-hub@example.com",
+  semanticScholarApiKey: () => process.env.SEMANTIC_SCHOLAR_API_KEY,
 };

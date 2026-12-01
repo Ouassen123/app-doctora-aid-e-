@@ -206,7 +206,16 @@
           "title": "Semantic Scholar",
           "description": "Semantic signals and publication relationships."
         }
-      ]
+      ],
+      "search": {
+        "label": "Scientific search",
+        "placeholder": "Title, author, DOI or keywords…",
+        "submitLabel": "Search",
+        "loadingLabel": "Searching sources…",
+        "emptyLabel": "No real results found — try other terms or a DOI.",
+        "errorLabel": "The search failed. Please try again shortly.",
+        "doiLabel": "DOI"
+      }
     },
     "lecture": {
       "eyebrow": "Reading",

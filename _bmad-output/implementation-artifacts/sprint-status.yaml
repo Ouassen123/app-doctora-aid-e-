@@ -43,8 +43,8 @@ development_status:
   1-5-suppression-de-compte-et-rôle-admin: review
   epic-1-retrospective: optional
 
-  epic-2: backlog
-  2-1-recherche-unifiée-dans-les-sources-scientifiques: backlog
+  epic-2: in-progress
+  2-1-recherche-unifiée-dans-les-sources-scientifiques: review
   2-2-filtres-et-résultats: backlog
   2-3-sauvegarde-en-liste-de-lecture-avec-déduplication: backlog
   2-4-ajout-manuel-et-import-pdf-avec-quota: backlog

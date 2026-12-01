@@ -1,6 +1,6 @@
 import { AppShell } from "@/components/app-shell";
 import { BadgeIA } from "@/components/badge-ia";
-import { EmptyState } from "@/components/empty-state";
+import { LibrarySearch } from "@/components/library-search";
 import { loadMessages } from "@/server/i18n";
 import { loadShellCopy } from "@/server/profile";
 
@@ -32,12 +32,7 @@ export default async function BibliothequePage() {
           ))}
         </div>
 
-        <EmptyState
-          title="Recherche et découverte à venir"
-          description={page.hint}
-          actionLabel="Préparer la lecture"
-          actionHref="/lecture"
-        />
+        <LibrarySearch copy={page.search} />
       </section>
     </AppShell>
   );

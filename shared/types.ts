@@ -120,6 +120,51 @@ export const timezoneOptions = [
   "UTC",
 ] as const;
 
+export type SourceName = "openalex" | "crossref" | "semanticscholar";
+
+export type SourceHit = {
+  source: SourceName;
+  sourceId: string;
+  doi: string | null;
+  title: string;
+  authors: string[];
+  year: number | null;
+  abstract: string | null;
+  url: string | null;
+  fetchedAt: string;
+};
+
+export type SearchResultItem = {
+  key: string;
+  doi: string | null;
+  title: string;
+  authors: string[];
+  year: number | null;
+  abstract: string | null;
+  url: string | null;
+  sources: Pick<SourceHit, "source" | "sourceId" | "fetchedAt">[];
+};
+
+export type SourceError = {
+  source: SourceName;
+  message: string;
+};
+
+export type SearchResponse = {
+  results: SearchResultItem[];
+  errors: SourceError[];
+};
+
+export type LibrarySearchCopy = {
+  label: string;
+  placeholder: string;
+  submitLabel: string;
+  loadingLabel: string;
+  emptyLabel: string;
+  errorLabel: string;
+  doiLabel: string;
+};
+
 export type DeleteAccountCopy = {
   buttonLabel: string;
   confirmLabel: string;

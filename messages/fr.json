@@ -206,7 +206,16 @@
           "title": "Semantic Scholar",
           "description": "Signaux sémantiques et relations entre publications."
         }
-      ]
+      ],
+      "search": {
+        "label": "Recherche scientifique",
+        "placeholder": "Titre, auteur, DOI ou mots-clés…",
+        "submitLabel": "Rechercher",
+        "loadingLabel": "Recherche dans les sources…",
+        "emptyLabel": "Aucun résultat réel trouvé — essayez d'autres termes ou un DOI.",
+        "errorLabel": "La recherche a échoué. Réessayez dans un instant.",
+        "doiLabel": "DOI"
+      }
     },
     "lecture": {
       "eyebrow": "Lecture",
