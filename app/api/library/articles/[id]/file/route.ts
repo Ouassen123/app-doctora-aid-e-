@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { createSupabaseFileStore, deleteArticleFile } from "@/server/files/upload";
-import { userStoragePrefix } from "@/server/files/pdf";
+import { createCleanupLogger, createSupabaseFileStore, deleteArticleFile } from "@/server/files/upload";
+import { isUserFilePath } from "@/server/files/pdf";
 import { createArticleRepository } from "@/server/library/repo";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 
@@ -30,7 +30,7 @@ export async function GET(_request: NextRequest, context: RouteContext) {
     return NextResponse.json({ error: "not_found" }, { status: 404 });
   }
 
-  if (!article.filePath || !article.filePath.startsWith(`${userStoragePrefix(user.id)}/`)) {
+  if (!isUserFilePath(user.id, article.filePath)) {
     return NextResponse.json({ error: "no_file" }, { status: 404 });
   }
 
@@ -62,13 +62,14 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
     return NextResponse.json({ error: "not_found" }, { status: 404 });
   }
 
-  // Ne jamais supprimer hors du dossier du propriétaire.
-  if (article.filePath && !article.filePath.startsWith(`${userStoragePrefix(user.id)}/`)) {
+  // Ne jamais supprimer hors du dossier du propriétaire : format strict
+  // user_{uid}/{uuid}.pdf exigé (ni traversal, ni fichier d'un autre user).
+  if (article.filePath && !isUserFilePath(user.id, article.filePath)) {
     return NextResponse.json({ error: "forbidden_path" }, { status: 403 });
   }
 
   try {
-    const removed = await deleteArticleFile({ store, repo, userId: user.id, articleId: id });
+    const removed = await deleteArticleFile({ store, repo, userId: user.id, articleId: id, log: createCleanupLogger(supabase) });
 
     if (!removed) {
       return NextResponse.json({ error: "no_file" }, { status: 404 });

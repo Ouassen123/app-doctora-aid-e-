@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { DEFAULT_QUOTA_BYTES, isPdfBuffer, userStoragePrefix } from "@/server/files/pdf";
-import { deleteArticleFile, uploadPdfArticle, UploadError, type FileStore } from "@/server/files/upload";
+import { DEFAULT_QUOTA_BYTES, isPdfBuffer, isUserFilePath, userStoragePrefix } from "@/server/files/pdf";
+import { deleteArticleFile, purgeOrphanFiles, uploadPdfArticle, UploadError, type CleanupLogger, type FileStore } from "@/server/files/upload";
 import { saveArticleForUser, type ArticleRepository, type LibraryArticleRow, type NewArticleRecord } from "@/server/library/save-article";
 
 const USER_A = "11111111-1111-1111-1111-111111111111";
@@ -33,6 +33,11 @@ class InMemoryFileStore implements FileStore {
     return total;
   }
 
+  async listPaths(userId: string) {
+    const prefix = userStoragePrefix(userId);
+    return [...this.files.keys()].filter((path) => this.prefixOf(path) === prefix);
+  }
+
   async quotaBytes() {
     return this.quota;
   }
@@ -61,7 +66,14 @@ class InMemoryFileStore implements FileStore {
     this.files.set(path, bytes);
   }
 
+  failNextRemove = false;
+
   async remove(path: string) {
+    if (this.failNextRemove) {
+      this.failNextRemove = false;
+      throw new Error("remove failed");
+    }
+
     this.files.delete(path);
     this.removed.push(path);
   }
@@ -146,6 +158,10 @@ class InMemoryRepo implements ArticleRepository {
     if (row) {
       row.filePath = null;
     }
+  }
+
+  async listFilePaths(userId: string) {
+    return this.rows.filter((row) => row.userId === userId && row.filePath).map((row) => row.filePath as string);
   }
 }
 
@@ -332,5 +348,99 @@ describe("story 2.4 — import PDF", () => {
     const error = new UploadError("quota_exceeded", "x");
     expect(error).toBeInstanceOf(Error);
     expect(error.code).toBe("quota_exceeded");
+  });
+});
+
+describe("story 2.4 — durcissements post-revue", () => {
+  it("isUserFilePath valide strictement user_{uid}/{uuid}.pdf", () => {
+    const valid = `${userStoragePrefix(USER_A)}/123e4567-e89b-12d3-a456-426614174000.pdf`;
+    expect(isUserFilePath(USER_A, valid)).toBe(true);
+    // Traversal, autre utilisateur, mauvaise extension, format libre → rejetés
+    expect(isUserFilePath(USER_A, `${userStoragePrefix(USER_A)}/../x.pdf`)).toBe(false);
+    expect(isUserFilePath(USER_A, `${userStoragePrefix(USER_B)}/123e4567-e89b-12d3-a456-426614174000.pdf`)).toBe(false);
+    expect(isUserFilePath(USER_A, `${userStoragePrefix(USER_A)}/123e4567-e89b-12d3-a456-426614174000.exe`)).toBe(false);
+    expect(isUserFilePath(USER_A, `${userStoragePrefix(USER_A)}/mon-fichier.pdf`)).toBe(false);
+    expect(isUserFilePath(USER_A, `${userStoragePrefix(USER_A)}/sous/dossier/f.pdf`)).toBe(false);
+    expect(isUserFilePath(USER_A, null)).toBe(false);
+  });
+
+  it("échec de compensation : journalisé avec path + cause, erreur propagée", async () => {
+    const repo = new InMemoryRepo();
+    const store = new InMemoryFileStore();
+    const entries: { action: string; path: string; detail?: string }[] = [];
+    const log: CleanupLogger = async (entry) => {
+      entries.push(entry);
+    };
+
+    repo.failNextInsert = { code: "XX000" };
+    store.failNextRemove = true; // la compensation elle-même échoue → orphelin
+
+    await expect(uploadPdfArticle({ store, repo, userId: USER_A, bytes: PDF_BYTES, meta, log })).rejects.toMatchObject({ code: "XX000" });
+
+    expect(entries).toHaveLength(1);
+    expect(entries[0].action).toBe("compensation_failed");
+    expect(entries[0].path).toContain(userStoragePrefix(USER_A));
+    expect(entries[0].detail).toContain("XX000");
+    expect(store.files.size).toBe(1); // orphelin conservé, traçable via le journal
+  });
+
+  it("échec de suppression de fichier : delete_failed journalisé, erreur propagée", async () => {
+    const repo = new InMemoryRepo();
+    const store = new InMemoryFileStore();
+    const entries: { action: string }[] = [];
+    const log: CleanupLogger = async (entry) => {
+      entries.push(entry);
+    };
+
+    const result = await uploadPdfArticle({ store, repo, userId: USER_A, bytes: PDF_BYTES, meta });
+    store.failNextRemove = true;
+
+    await expect(
+      deleteArticleFile({ store, repo, userId: USER_A, articleId: result.save.article.id, log }),
+    ).rejects.toThrow("remove failed");
+
+    expect(entries[0].action).toBe("delete_failed");
+    // file_path inchangé : la ligne référence encore l'objet présent
+    expect((await repo.findById(result.save.article.id, USER_A))?.filePath).toBe(result.filePath);
+  });
+
+  it("purge d'orphelins : supprime les objets non référencés du propriétaire seulement", async () => {
+    const repo = new InMemoryRepo();
+    const store = new InMemoryFileStore();
+    const entries: { action: string; path: string }[] = [];
+    const log: CleanupLogger = async (entry) => {
+      entries.push(entry);
+    };
+
+    const kept = await uploadPdfArticle({ store, repo, userId: USER_A, bytes: PDF_BYTES, meta });
+    const orphanPath = `${userStoragePrefix(USER_A)}/aaaaaaaa-1111-2222-3333-444444444444.pdf`;
+    const otherUserObject = `${userStoragePrefix(USER_B)}/bbbbbbbb-1111-2222-3333-444444444444.pdf`;
+    const malformed = `${userStoragePrefix(USER_A)}/fichier-libre.pdf`;
+
+    store.files.set(orphanPath, PDF_BYTES);
+    store.files.set(otherUserObject, PDF_BYTES);
+    store.files.set(malformed, PDF_BYTES); // n'est pas un format applicatif → ignoré
+
+    const removed = await purgeOrphanFiles({ store, repo, userId: USER_A, log });
+
+    expect(removed).toEqual([orphanPath]);
+    expect(entries.map((e) => e.action)).toEqual(["orphan_purged"]);
+    expect(store.files.has(kept.filePath as string)).toBe(true); // référencé → conservé
+    expect(store.files.has(otherUserObject)).toBe(true); // autre user → jamais touché
+    expect(store.files.has(malformed)).toBe(true); // format non applicatif → ignoré
+    expect(store.files.has(orphanPath)).toBe(false);
+  });
+
+  it("erreur storage contrôlée : storage_invalid_path → invalid_path", async () => {
+    const repo = new InMemoryRepo();
+    const store = new InMemoryFileStore();
+    store.upload = async () => {
+      throw new Error("new row violates ... storage_invalid_path");
+    };
+
+    await expect(uploadPdfArticle({ store, repo, userId: USER_A, bytes: PDF_BYTES, meta })).rejects.toMatchObject({
+      name: "UploadError",
+      code: "invalid_path",
+    });
   });
 });

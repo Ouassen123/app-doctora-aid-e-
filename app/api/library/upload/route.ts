@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { createSupabaseFileStore, getQuotaState, uploadPdfArticle, UploadError } from "@/server/files/upload";
+import { createCleanupLogger, createSupabaseFileStore, getQuotaState, uploadPdfArticle, UploadError } from "@/server/files/upload";
 import { createArticleRepository } from "@/server/library/repo";
 import { ValidationError } from "@/server/library/validation";
 import { createSupabaseServerClient } from "@/server/supabase/server";
@@ -13,6 +13,7 @@ const STATUS_BY_CODE: Record<string, number> = {
   file_too_large: 413,
   quota_exceeded: 413,
   upload_failed: 502,
+  invalid_path: 400,
 };
 
 export async function POST(request: NextRequest) {
@@ -61,6 +62,7 @@ export async function POST(request: NextRequest) {
       userId: user.id,
       bytes,
       meta: meta as never,
+      log: createCleanupLogger(supabase),
     });
 
     return NextResponse.json(result, {

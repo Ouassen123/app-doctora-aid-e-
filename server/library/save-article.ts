@@ -49,6 +49,7 @@ export type ArticleRepository = {
   insertAuthors(articleId: string, names: string[]): Promise<void>;
   deleteArticle(articleId: string, userId: string): Promise<void>;
   clearFilePath(articleId: string, userId: string): Promise<void>;
+  listFilePaths(userId: string): Promise<string[]>;
 };
 
 export function isUniqueViolation(error: unknown): boolean {

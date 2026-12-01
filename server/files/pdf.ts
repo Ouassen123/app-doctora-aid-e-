@@ -21,6 +21,20 @@ export function buildStoragePath(userId: string): string {
   return `${userStoragePrefix(userId)}/${crypto.randomUUID()}.pdf`;
 }
 
+const UUID_SEGMENT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Chemin strictement attendu : user_{uid}/{uuid}.pdf — rien d'autre ne doit
+// être lu, signé ou supprimé.
+export function isUserFilePath(userId: string, path: string | null | undefined): path is string {
+  if (!path) {
+    return false;
+  }
+
+  const parts = path.split("/");
+
+  return parts.length === 2 && parts[0] === userStoragePrefix(userId) && UUID_SEGMENT.test(parts[1].replace(/\.pdf$/i, "")) && parts[1].toLowerCase().endsWith(".pdf");
+}
+
 export type QuotaCheck = {
   allowed: boolean;
   quotaBytes: number;

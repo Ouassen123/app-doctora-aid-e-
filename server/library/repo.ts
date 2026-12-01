@@ -161,5 +161,19 @@ export function createArticleRepository(supabase: SupabaseClient): ArticleReposi
         throw error;
       }
     },
+
+    async listFilePaths(userId) {
+      const { data, error } = await supabase
+        .from("scientific_articles")
+        .select("file_path")
+        .eq("user_id", userId)
+        .not("file_path", "is", null);
+
+      if (error) {
+        throw error;
+      }
+
+      return (data ?? []).map((row) => (row as { file_path: string }).file_path);
+    },
   };
 }

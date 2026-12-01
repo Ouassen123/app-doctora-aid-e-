@@ -92,6 +92,10 @@ class InMemoryRepo implements ArticleRepository {
       row.filePath = null;
     }
   }
+
+  async listFilePaths(userId: string) {
+    return this.rows.filter((row) => row.userId === userId && row.filePath).map((row) => row.filePath as string);
+  }
 }
 
 const baseInput: SaveArticleInput = {

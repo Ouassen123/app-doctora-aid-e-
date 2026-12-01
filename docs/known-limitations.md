@@ -55,6 +55,15 @@ suppression d'article entier dans cette story : supprimer une ligne dont
 de suppression d'article devra supprimer l'objet d'abord (purge compte
 couvre déjà `user_{uid}/` récursivement).
 
+### Stratégie orphelins (migration 0006)
+Les échecs de compensation/suppression sont journalisés dans
+`storage_cleanup_log` (INSERT propriétaire, lecture service-role). La
+route `POST /api/library/files/cleanup` purge les objets du seul préfixe
+`user_{uid}/` de l'appelant non référencés par `file_path` — un objet au
+format non applicatif ou d'un autre utilisateur n'est jamais touché.
+Le déclenchement reste manuel/utilisateur ; une purge planifiée
+(pg_cron) serait l'évolution naturelle.
+
 ### RLS storage à vérifier en live
 Les 4 policies `storage.objects` (préfixe `user_{uid}/`) et le trigger
 quota sont relus statiquement ; aucun projet Supabase n'existe encore.
