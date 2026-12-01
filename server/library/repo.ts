@@ -128,8 +128,8 @@ export function createArticleRepository(supabase: SupabaseClient): ArticleReposi
       }
     },
 
-    async deleteArticle(articleId) {
-      await supabase.from("scientific_articles").delete().eq("id", articleId);
+    async deleteArticle(articleId, userId) {
+      await supabase.from("scientific_articles").delete().eq("id", articleId).eq("user_id", userId);
     },
   };
 }

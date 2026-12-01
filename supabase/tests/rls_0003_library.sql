@@ -34,3 +34,7 @@
 --   insert ... même (user_id, doi)        → erreur 23505 (scientific_articles_user_doi_key)
 --   insert ... même (user_id, source, source_id) → erreur 23505 (scientific_articles_user_source_key)
 --   insert ... même titre normalisé+année → AUTORISÉ (incertain → possible_duplicate_of)
+
+-- 7) Trigger même-utilisateur (migration 0004) — attendu : EXCEPTION
+--   insert into public.scientific_articles (user_id, source, source_id, title, normalized_title, possible_duplicate_of)
+--     values ('00000000-0000-0000-0000-0000000000b2', 'x', 'y', 't', 't', '<article_de_A>');

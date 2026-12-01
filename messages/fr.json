@@ -227,7 +227,8 @@
         "savedLabel": "Enregistré dans votre bibliothèque.",
         "alreadySavedLabel": "Déjà dans votre bibliothèque.",
         "possibleDuplicateLabel": "Enregistré — doublon potentiel détecté.",
-        "saveErrorLabel": "L'enregistrement a échoué."
+        "saveErrorLabel": "L'enregistrement a échoué.",
+        "retryLabel": "Réessayer"
       }
     },
     "lecture": {

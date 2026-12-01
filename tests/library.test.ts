@@ -76,8 +76,8 @@ class InMemoryRepo implements ArticleRepository {
     this.authors[articleId] = names;
   }
 
-  async deleteArticle(articleId: string) {
-    this.rows = this.rows.filter((row) => row.id !== articleId);
+  async deleteArticle(articleId: string, userId: string) {
+    this.rows = this.rows.filter((row) => !(row.id === articleId && row.userId === userId));
   }
 }
 
@@ -153,6 +153,17 @@ describe("saveArticleForUser", () => {
     expect(b.status).toBe("created");
     expect(repo.rows).toHaveLength(2);
     expect(repo.rows.map((row) => row.userId)).toEqual([USER_A, USER_B]);
+  });
+
+  it("deleteArticle ne supprime que les lignes du propriétaire", async () => {
+    const repo = new InMemoryRepo();
+    const saved = await saveArticleForUser(repo, USER_A, baseInput);
+
+    await repo.deleteArticle(saved.article.id, USER_B);
+    expect(repo.rows).toHaveLength(1);
+
+    await repo.deleteArticle(saved.article.id, USER_A);
+    expect(repo.rows).toHaveLength(0);
   });
 
   it("les lookups sont scopés par utilisateur (aucune lecture croisée)", async () => {

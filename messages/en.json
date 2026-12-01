@@ -227,7 +227,8 @@
         "savedLabel": "Saved to your library.",
         "alreadySavedLabel": "Already in your library.",
         "possibleDuplicateLabel": "Saved — possible duplicate detected.",
-        "saveErrorLabel": "Saving failed."
+        "saveErrorLabel": "Saving failed.",
+        "retryLabel": "Retry"
       }
     },
     "lecture": {

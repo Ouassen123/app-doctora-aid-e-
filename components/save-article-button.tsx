@@ -73,6 +73,18 @@ export function SaveArticleButton({ item, copy }: SaveArticleButtonProps) {
     error: copy.saveErrorLabel,
   };
 
+  if (state === "error") {
+    return (
+      <button
+        type="button"
+        onClick={handleSave}
+        className={`inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-semibold transition hover:opacity-80 ${stateStyles.error}`}
+      >
+        {labels.error} · {copy.retryLabel}
+      </button>
+    );
+  }
+
   return (
     <span className={`inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-semibold ${stateStyles[state]}`}>
       {labels[state]}

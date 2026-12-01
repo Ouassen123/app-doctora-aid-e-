@@ -43,7 +43,7 @@ export type ArticleRepository = {
   findByTitleYear(userId: string, normalizedTitle: string, year: number | null): Promise<LibraryArticleRow | null>;
   insertArticle(record: NewArticleRecord): Promise<LibraryArticleRow>;
   insertAuthors(articleId: string, names: string[]): Promise<void>;
-  deleteArticle(articleId: string): Promise<void>;
+  deleteArticle(articleId: string, userId: string): Promise<void>;
 };
 
 export function isUniqueViolation(error: unknown): boolean {
@@ -112,7 +112,7 @@ export async function saveArticleForUser(repo: ArticleRepository, userId: string
   try {
     await repo.insertAuthors(article.id, input.authors);
   } catch (error) {
-    await repo.deleteArticle(article.id);
+    await repo.deleteArticle(article.id, userId);
     throw error;
   }
 

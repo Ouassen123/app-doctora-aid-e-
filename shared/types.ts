@@ -183,6 +183,7 @@ export type LibrarySearchCopy = {
   alreadySavedLabel: string;
   possibleDuplicateLabel: string;
   saveErrorLabel: string;
+  retryLabel: string;
 };
 
 export type DeleteAccountCopy = {
