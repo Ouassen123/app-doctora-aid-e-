@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { ArticleRepository, LibraryArticleRow, NewArticleRecord } from "@/server/library/save-article";
 
-const ARTICLE_COLUMNS = "id, user_id, source, source_id, doi, title, normalized_title, year, abstract, url, status, possible_duplicate_of, created_at";
+const ARTICLE_COLUMNS = "id, user_id, source, source_id, doi, title, normalized_title, year, abstract, url, status, possible_duplicate_of, file_path, created_at";
 
 type ArticleDbRow = {
   id: string;
@@ -17,6 +17,7 @@ type ArticleDbRow = {
   url: string | null;
   status: string;
   possible_duplicate_of: string | null;
+  file_path: string | null;
   created_at: string;
 };
 
@@ -34,12 +35,28 @@ function toRow(row: ArticleDbRow): LibraryArticleRow {
     url: row.url,
     status: row.status,
     possibleDuplicateOf: row.possible_duplicate_of,
+    filePath: row.file_path,
     createdAt: row.created_at,
   };
 }
 
 export function createArticleRepository(supabase: SupabaseClient): ArticleRepository {
   return {
+    async findById(articleId, userId) {
+      const { data, error } = await supabase
+        .from("scientific_articles")
+        .select(ARTICLE_COLUMNS)
+        .eq("id", articleId)
+        .eq("user_id", userId)
+        .maybeSingle();
+
+      if (error) {
+        throw error;
+      }
+
+      return data ? toRow(data as ArticleDbRow) : null;
+    },
+
     async findByDoi(userId, doi) {
       const { data, error } = await supabase
         .from("scientific_articles")
@@ -103,6 +120,7 @@ export function createArticleRepository(supabase: SupabaseClient): ArticleReposi
           abstract: record.abstract,
           url: record.url,
           possible_duplicate_of: record.possibleDuplicateOf,
+          file_path: record.filePath,
         })
         .select(ARTICLE_COLUMNS)
         .single();
@@ -130,6 +148,18 @@ export function createArticleRepository(supabase: SupabaseClient): ArticleReposi
 
     async deleteArticle(articleId, userId) {
       await supabase.from("scientific_articles").delete().eq("id", articleId).eq("user_id", userId);
+    },
+
+    async clearFilePath(articleId, userId) {
+      const { error } = await supabase
+        .from("scientific_articles")
+        .update({ file_path: null })
+        .eq("id", articleId)
+        .eq("user_id", userId);
+
+      if (error) {
+        throw error;
+      }
     },
   };
 }

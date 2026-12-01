@@ -186,6 +186,49 @@ export type LibrarySearchCopy = {
   retryLabel: string;
 };
 
+export type QuotaState = {
+  allowed: boolean;
+  quotaBytes: number;
+  usedBytes: number;
+  remainingBytes: number;
+};
+
+export type LibraryAddCopy = {
+  title: string;
+  quotaTitle: string;
+  quotaLoadingLabel: string;
+  quotaUsedLabel: string;
+  quotaRemainingLabel: string;
+  manualTitle: string;
+  titleLabel: string;
+  titlePlaceholder: string;
+  authorsLabel: string;
+  authorsPlaceholder: string;
+  yearLabel: string;
+  doiLabel: string;
+  doiPlaceholder: string;
+  urlLabel: string;
+  urlPlaceholder: string;
+  abstractLabel: string;
+  submitLabel: string;
+  savingLabel: string;
+  successLabel: string;
+  alreadySavedLabel: string;
+  possibleDuplicateLabel: string;
+  errorLabel: string;
+  retryLabel: string;
+  pdfTitle: string;
+  pdfHint: string;
+  pdfButtonLabel: string;
+  pdfDropLabel: string;
+  uploadingLabel: string;
+  uploadSuccessLabel: string;
+  alreadyUploadedLabel: string;
+  notPdfLabel: string;
+  tooLargeLabel: string;
+  quotaExceededLabel: string;
+};
+
 export type DeleteAccountCopy = {
   buttonLabel: string;
   confirmLabel: string;

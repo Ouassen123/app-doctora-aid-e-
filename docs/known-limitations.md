@@ -22,6 +22,45 @@ mise en production (`supabase db push` puis le script RLS à deux comptes).
 Un DOI qui se normalise en chaîne vide (ex. `https://doi.org/` seul) est
 traité comme « absent » plutôt qu'invalide.
 
+## Story 2.4 — Ajout manuel et import PDF
+
+### Quota : double niveau, cohérence à vérifier en live
+Le quota est appliqué **deux fois** : contrôle applicatif avant écriture
+(somme des `metadata.size` listés via Storage API) puis trigger
+`BEFORE INSERT` sur `storage.objects` avec verrou consultatif par
+utilisateur (`pg_advisory_xact_lock`). Le niveau base est le seul à
+sérialiser réellement les uploads concurrents — son exécution live
+(compétition réelle, message `storage_quota_exceeded`) reste à valider
+sur instance, comme les policies `storage.objects` du bucket `user-files`.
+
+### `metadata.size` supposé fiable
+Le trigger et `usedBytes` lisent `storage.objects.metadata->>'size'`,
+renseigné par Supabase Storage à l'upload. Si un chemin d'écriture
+contournait le pipeline Storage standard (insert SQL direct), la taille
+pourrait être nulle — uploads systématiquement via `storage.from().upload()`.
+
+### PDF joint à un article déjà enregistré
+Si le PDF importé correspond à un article existant (même DOI, ou même
+fichier déjà importé), le service répond `already_saved` et **supprime le
+fichier envoyé** plutôt que de l'attacher à l'article existant. Attacher
+un PDF à une entrée existante serait une évolution séparée (mise à jour
+de `file_path`), hors périmètre 2.4.
+
+### Suppression d'article : orphelin possible
+`DELETE /api/library/articles/[id]/file` supprime l'objet puis vide
+`file_path`. Si `clearFilePath` échoue après `remove`, la ligne garde un
+`file_path` pointant un objet inexistant (lecture signée → 404). Pas de
+suppression d'article entier dans cette story : supprimer une ligne dont
+`file_path` est renseigné laisserait un objet orphelin — un futur endpoint
+de suppression d'article devra supprimer l'objet d'abord (purge compte
+couvre déjà `user_{uid}/` récursivement).
+
+### RLS storage à vérifier en live
+Les 4 policies `storage.objects` (préfixe `user_{uid}/`) et le trigger
+quota sont relus statiquement ; aucun projet Supabase n'existe encore.
+Vérifier avec deux comptes : lecture/suppression croisées refusées,
+dépassement de quota réel, URL signée expirant bien.
+
 ## Dette de purge compte
 `POST /api/account/delete` purge `thesis_keywords`, `doctoral_profiles`,
 `scientific_articles` (+ `article_authors` par cascade) et le storage

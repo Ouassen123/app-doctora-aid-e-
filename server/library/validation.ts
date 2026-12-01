@@ -7,6 +7,7 @@ export type SaveArticleInput = {
   year?: number | null;
   abstract?: string | null;
   url?: string | null;
+  filePath?: string | null;
 };
 
 export type ValidatedArticleInput = {
@@ -19,6 +20,7 @@ export type ValidatedArticleInput = {
   year: number | null;
   abstract: string | null;
   url: string | null;
+  filePath: string | null;
 };
 
 const DOI_PATTERN = /^10\.\d{4,9}\/\S+$/;
@@ -98,6 +100,16 @@ export function validateArticleInput(input: unknown): ValidatedArticleInput {
     ? raw.authors.filter((name): name is string => typeof name === "string" && name.trim().length > 0).slice(0, 50)
     : [];
 
+  let filePath: string | null = null;
+
+  if (raw.filePath != null) {
+    if (typeof raw.filePath !== "string" || !raw.filePath.startsWith("user_") || raw.filePath.includes("..")) {
+      throw new ValidationError("filePath", "Chemin de fichier invalide.");
+    }
+
+    filePath = raw.filePath;
+  }
+
   return {
     source: raw.source,
     sourceId: raw.sourceId.trim(),
@@ -108,5 +120,6 @@ export function validateArticleInput(input: unknown): ValidatedArticleInput {
     year,
     abstract: typeof raw.abstract === "string" && raw.abstract.trim() ? raw.abstract.trim() : null,
     url: typeof raw.url === "string" && raw.url.trim() ? raw.url.trim() : null,
+    filePath,
   };
 }

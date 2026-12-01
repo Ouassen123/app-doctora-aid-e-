@@ -1,4 +1,5 @@
-import { validateArticleInput, type SaveArticleInput, type ValidatedArticleInput } from "@/server/library/validation";
+import { userStoragePrefix } from "@/server/files/pdf";
+import { validateArticleInput, ValidationError, type SaveArticleInput, type ValidatedArticleInput } from "@/server/library/validation";
 
 export type LibraryArticleRow = {
   id: string;
@@ -13,6 +14,7 @@ export type LibraryArticleRow = {
   url: string | null;
   status: string;
   possibleDuplicateOf: string | null;
+  filePath: string | null;
   createdAt: string;
 };
 
@@ -35,15 +37,18 @@ export type NewArticleRecord = {
   abstract: string | null;
   url: string | null;
   possibleDuplicateOf: string | null;
+  filePath: string | null;
 };
 
 export type ArticleRepository = {
+  findById(articleId: string, userId: string): Promise<LibraryArticleRow | null>;
   findByDoi(userId: string, doi: string): Promise<LibraryArticleRow | null>;
   findBySourceId(userId: string, source: string, sourceId: string): Promise<LibraryArticleRow | null>;
   findByTitleYear(userId: string, normalizedTitle: string, year: number | null): Promise<LibraryArticleRow | null>;
   insertArticle(record: NewArticleRecord): Promise<LibraryArticleRow>;
   insertAuthors(articleId: string, names: string[]): Promise<void>;
   deleteArticle(articleId: string, userId: string): Promise<void>;
+  clearFilePath(articleId: string, userId: string): Promise<void>;
 };
 
 export function isUniqueViolation(error: unknown): boolean {
@@ -62,6 +67,7 @@ function toRecord(userId: string, input: ValidatedArticleInput, possibleDuplicat
     abstract: input.abstract,
     url: input.url,
     possibleDuplicateOf,
+    filePath: input.filePath,
   };
 }
 
@@ -79,6 +85,10 @@ async function recoverConflict(repo: ArticleRepository, userId: string, input: V
 
 export async function saveArticleForUser(repo: ArticleRepository, userId: string, rawInput: SaveArticleInput): Promise<SaveArticleResult> {
   const input = validateArticleInput(rawInput);
+
+  if (input.filePath && !input.filePath.startsWith(`${userStoragePrefix(userId)}/`)) {
+    throw new ValidationError("filePath", "Chemin de fichier hors du dossier utilisateur.");
+  }
 
   if (input.doi) {
     const byDoi = await repo.findByDoi(userId, input.doi);

@@ -1,5 +1,6 @@
 import { AppShell } from "@/components/app-shell";
 import { BadgeIA } from "@/components/badge-ia";
+import { LibraryAdd } from "@/components/library-add";
 import { LibrarySearch } from "@/components/library-search";
 import { loadMessages } from "@/server/i18n";
 import { loadShellCopy } from "@/server/profile";
@@ -33,6 +34,8 @@ export default async function BibliothequePage() {
         </div>
 
         <LibrarySearch copy={page.search} />
+
+        <LibraryAdd copy={page.add} />
       </section>
     </AppShell>
   );

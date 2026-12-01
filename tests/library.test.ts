@@ -28,8 +28,13 @@ class InMemoryRepo implements ArticleRepository {
       url: record.url,
       status: "saved",
       possibleDuplicateOf: record.possibleDuplicateOf,
+      filePath: record.filePath,
       createdAt: new Date().toISOString(),
     };
+  }
+
+  async findById(articleId: string, userId: string) {
+    return this.rows.find((row) => row.id === articleId && row.userId === userId) ?? null;
   }
 
   async findByDoi(userId: string, doi: string) {
@@ -78,6 +83,14 @@ class InMemoryRepo implements ArticleRepository {
 
   async deleteArticle(articleId: string, userId: string) {
     this.rows = this.rows.filter((row) => !(row.id === articleId && row.userId === userId));
+  }
+
+  async clearFilePath(articleId: string, userId: string) {
+    const row = this.rows.find((item) => item.id === articleId && item.userId === userId);
+
+    if (row) {
+      row.filePath = null;
+    }
   }
 }
 
