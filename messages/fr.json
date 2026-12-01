@@ -214,7 +214,14 @@
         "loadingLabel": "Recherche dans les sources…",
         "emptyLabel": "Aucun résultat réel trouvé — essayez d'autres termes ou un DOI.",
         "errorLabel": "La recherche a échoué. Réessayez dans un instant.",
-        "doiLabel": "DOI"
+        "doiLabel": "DOI",
+        "filtersLabel": "Filtres",
+        "yearFromLabel": "Année min",
+        "yearToLabel": "Année max",
+        "themeLabel": "Thème",
+        "themePlaceholder": "Contenu du titre ou du résumé…",
+        "sourceLabel": "Source",
+        "allSourcesLabel": "Toutes les sources"
       }
     },
     "lecture": {

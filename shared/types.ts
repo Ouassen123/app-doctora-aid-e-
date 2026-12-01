@@ -155,6 +155,13 @@ export type SearchResponse = {
   errors: SourceError[];
 };
 
+export type SearchFilters = {
+  yearFrom?: number;
+  yearTo?: number;
+  source?: SourceName;
+  theme?: string;
+};
+
 export type LibrarySearchCopy = {
   label: string;
   placeholder: string;
@@ -163,6 +170,13 @@ export type LibrarySearchCopy = {
   emptyLabel: string;
   errorLabel: string;
   doiLabel: string;
+  filtersLabel: string;
+  yearFromLabel: string;
+  yearToLabel: string;
+  themeLabel: string;
+  themePlaceholder: string;
+  sourceLabel: string;
+  allSourcesLabel: string;
 };
 
 export type DeleteAccountCopy = {

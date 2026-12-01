@@ -16,6 +16,10 @@ const sourceLabels: Record<SourceName, string> = {
 
 export function LibrarySearch({ copy }: LibrarySearchProps) {
   const [query, setQuery] = useState("");
+  const [source, setSource] = useState("all");
+  const [yearFrom, setYearFrom] = useState("");
+  const [yearTo, setYearTo] = useState("");
+  const [theme, setTheme] = useState("");
   const [busy, setBusy] = useState(false);
   const [searched, setSearched] = useState(false);
   const [error, setError] = useState("");
@@ -33,8 +37,26 @@ export function LibrarySearch({ copy }: LibrarySearchProps) {
     setError("");
     setSearched(true);
 
+    const params = new URLSearchParams({ q: trimmed });
+
+    if (source !== "all") {
+      params.set("source", source);
+    }
+
+    if (yearFrom.trim()) {
+      params.set("yearFrom", yearFrom.trim());
+    }
+
+    if (yearTo.trim()) {
+      params.set("yearTo", yearTo.trim());
+    }
+
+    if (theme.trim()) {
+      params.set("theme", theme.trim());
+    }
+
     try {
-      const response = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`);
+      const response = await fetch(`/api/search?${params.toString()}`);
       const payload = (await response.json().catch(() => null)) as (SearchResponse & { error?: string }) | null;
 
       if (!response.ok) {
@@ -72,6 +94,54 @@ export function LibrarySearch({ copy }: LibrarySearchProps) {
         >
           {busy ? copy.loadingLabel : copy.submitLabel}
         </button>
+
+        <fieldset className="grid gap-3 rounded-2xl border border-[var(--line)] bg-[var(--surface-soft)] p-4 sm:grid-cols-4">
+          <legend className="px-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">{copy.filtersLabel}</legend>
+          <label className="space-y-1.5">
+            <span className="text-xs font-medium text-[var(--muted)]">{copy.sourceLabel}</span>
+            <select
+              className="gold-ring w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)]"
+              value={source}
+              onChange={(event) => setSource(event.target.value)}
+            >
+              <option value="all">{copy.allSourcesLabel}</option>
+              {Object.entries(sourceLabels).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="space-y-1.5">
+            <span className="text-xs font-medium text-[var(--muted)]">{copy.yearFromLabel}</span>
+            <input
+              className="gold-ring w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
+              value={yearFrom}
+              onChange={(event) => setYearFrom(event.target.value)}
+              inputMode="numeric"
+              placeholder="2019"
+            />
+          </label>
+          <label className="space-y-1.5">
+            <span className="text-xs font-medium text-[var(--muted)]">{copy.yearToLabel}</span>
+            <input
+              className="gold-ring w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
+              value={yearTo}
+              onChange={(event) => setYearTo(event.target.value)}
+              inputMode="numeric"
+              placeholder="2026"
+            />
+          </label>
+          <label className="space-y-1.5">
+            <span className="text-xs font-medium text-[var(--muted)]">{copy.themeLabel}</span>
+            <input
+              className="gold-ring w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--text)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
+              value={theme}
+              onChange={(event) => setTheme(event.target.value)}
+              placeholder={copy.themePlaceholder}
+            />
+          </label>
+        </fieldset>
       </form>
 
       {error ? (

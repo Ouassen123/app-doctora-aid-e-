@@ -214,7 +214,14 @@
         "loadingLabel": "Searching sources…",
         "emptyLabel": "No real results found — try other terms or a DOI.",
         "errorLabel": "The search failed. Please try again shortly.",
-        "doiLabel": "DOI"
+        "doiLabel": "DOI",
+        "filtersLabel": "Filters",
+        "yearFromLabel": "Year from",
+        "yearToLabel": "Year to",
+        "themeLabel": "Theme",
+        "themePlaceholder": "Title or abstract content…",
+        "sourceLabel": "Source",
+        "allSourcesLabel": "All sources"
       }
     },
     "lecture": {
