@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { ArticleRepository, LibraryArticleRow, NewArticleRecord } from "@/server/library/save-article";
 
-const ARTICLE_COLUMNS = "id, user_id, source, source_id, doi, title, normalized_title, year, abstract, url, status, possible_duplicate_of, file_path, created_at";
+const ARTICLE_COLUMNS = "id, user_id, source, source_id, doi, title, normalized_title, year, abstract, url, status, possible_duplicate_of, file_path, priority, created_at";
 
 type ArticleDbRow = {
   id: string;
@@ -18,6 +18,7 @@ type ArticleDbRow = {
   status: string;
   possible_duplicate_of: string | null;
   file_path: string | null;
+  priority: string | null;
   created_at: string;
 };
 
@@ -36,6 +37,7 @@ function toRow(row: ArticleDbRow): LibraryArticleRow {
     status: row.status,
     possibleDuplicateOf: row.possible_duplicate_of,
     filePath: row.file_path,
+    priority: row.priority,
     createdAt: row.created_at,
   };
 }
@@ -174,6 +176,46 @@ export function createArticleRepository(supabase: SupabaseClient): ArticleReposi
       }
 
       return (data ?? []).map((row) => (row as { file_path: string }).file_path);
+    },
+
+    async listByUser(userId) {
+      const { data, error } = await supabase
+        .from("scientific_articles")
+        .select(ARTICLE_COLUMNS)
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        throw error;
+      }
+
+      return (data ?? []).map((row) => toRow(row as ArticleDbRow));
+    },
+
+    async updatePriority(articleId, userId, priority) {
+      const { error } = await supabase
+        .from("scientific_articles")
+        .update({ priority })
+        .eq("id", articleId)
+        .eq("user_id", userId);
+
+      if (error) {
+        throw error;
+      }
+    },
+
+    async listAuthors(articleId) {
+      const { data, error } = await supabase
+        .from("article_authors")
+        .select("name")
+        .eq("article_id", articleId)
+        .order("position", { ascending: true });
+
+      if (error) {
+        throw error;
+      }
+
+      return (data ?? []).map((row) => (row as { name: string }).name);
     },
   };
 }

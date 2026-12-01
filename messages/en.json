@@ -264,6 +264,55 @@
         "notPdfLabel": "The file is not a valid PDF.",
         "tooLargeLabel": "File too large (100 MB max).",
         "quotaExceededLabel": "Storage quota exceeded."
+      },
+      "list": {
+        "title": "My library",
+        "loadingLabel": "Loading your articles…",
+        "emptyLabel": "No articles saved yet.",
+        "errorLabel": "Loading failed.",
+        "retryLabel": "Retry",
+        "pdfLabel": "PDF",
+        "duplicateHint": "potential duplicate",
+        "openLabel": "Open details"
+      },
+      "detail": {
+        "backLabel": "← Library",
+        "notFoundLabel": "Article not found.",
+        "authorsLabel": "Authors",
+        "noAuthorsLabel": "Authors not provided",
+        "yearLabel": "Year",
+        "doiLabel": "DOI",
+        "sourceLabel": "Source",
+        "provenanceLabel": "Provenance",
+        "abstractLabel": "Abstract",
+        "noAbstractLabel": "No abstract available",
+        "addedAtLabel": "Added on",
+        "statusLabel": "Status",
+        "statusLabels": {
+          "saved": "Saved",
+          "reading": "Reading",
+          "analyzed": "Analyzed"
+        },
+        "fileLabel": "File",
+        "openPdfLabel": "Open PDF",
+        "priorityTitle": "Reading priority",
+        "priorityHint": "Pick a level — the suggestion below remains indicative.",
+        "priorityLabels": {
+          "essential": "Essential",
+          "very_relevant": "Highly relevant",
+          "complementary": "Complementary",
+          "advanced_research": "Advanced research"
+        },
+        "prioritySavedLabel": "Priority saved.",
+        "priorityErrorLabel": "Saving failed.",
+        "retryLabel": "Retry",
+        "relevanceTitle": "Suggested relevance",
+        "relevanceSuggestedLabel": "Suggestion:",
+        "noSignalLabel": "No verifiable element allows suggesting a relevance.",
+        "keywordMatchLabel": "Matching thesis keyword: {term}",
+        "thesisMatchLabel": "Matching thesis title term: {term}",
+        "inTitleLabel": "in title",
+        "inAbstractLabel": "in abstract"
       }
     },
     "lecture": {

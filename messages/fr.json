@@ -264,6 +264,55 @@
         "notPdfLabel": "Le fichier n'est pas un PDF valide.",
         "tooLargeLabel": "Fichier trop volumineux (100 Mo maximum).",
         "quotaExceededLabel": "Quota de stockage dépassé."
+      },
+      "list": {
+        "title": "Ma bibliothèque",
+        "loadingLabel": "Chargement de vos articles…",
+        "emptyLabel": "Aucun article enregistré pour l'instant.",
+        "errorLabel": "Le chargement a échoué.",
+        "retryLabel": "Réessayer",
+        "pdfLabel": "PDF",
+        "duplicateHint": "doublon potentiel",
+        "openLabel": "Ouvrir la fiche"
+      },
+      "detail": {
+        "backLabel": "← Bibliothèque",
+        "notFoundLabel": "Article introuvable.",
+        "authorsLabel": "Auteurs",
+        "noAuthorsLabel": "Auteurs non renseignés",
+        "yearLabel": "Année",
+        "doiLabel": "DOI",
+        "sourceLabel": "Source",
+        "provenanceLabel": "Provenance",
+        "abstractLabel": "Résumé",
+        "noAbstractLabel": "Résumé non disponible",
+        "addedAtLabel": "Ajouté le",
+        "statusLabel": "Statut",
+        "statusLabels": {
+          "saved": "Enregistré",
+          "reading": "En lecture",
+          "analyzed": "Analysé"
+        },
+        "fileLabel": "Fichier",
+        "openPdfLabel": "Ouvrir le PDF",
+        "priorityTitle": "Priorité de lecture",
+        "priorityHint": "Choisissez un niveau — la suggestion ci-dessous reste indicative.",
+        "priorityLabels": {
+          "essential": "Essentiel",
+          "very_relevant": "Très pertinent",
+          "complementary": "Complémentaire",
+          "advanced_research": "Recherche avancée"
+        },
+        "prioritySavedLabel": "Priorité enregistrée.",
+        "priorityErrorLabel": "L'enregistrement a échoué.",
+        "retryLabel": "Réessayer",
+        "relevanceTitle": "Pertinence suggérée",
+        "relevanceSuggestedLabel": "Suggestion :",
+        "noSignalLabel": "Aucun élément vérifiable ne permet de suggérer une pertinence.",
+        "keywordMatchLabel": "Mot-clé de thèse correspondant : {term}",
+        "thesisMatchLabel": "Terme du sujet de thèse correspondant : {term}",
+        "inTitleLabel": "dans le titre",
+        "inAbstractLabel": "dans le résumé"
       }
     },
     "lecture": {

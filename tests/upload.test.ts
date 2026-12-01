@@ -104,6 +104,7 @@ class InMemoryRepo implements ArticleRepository {
       status: "saved",
       possibleDuplicateOf: record.possibleDuplicateOf,
       filePath: record.filePath,
+      priority: null,
       createdAt: new Date().toISOString(),
     };
   }
@@ -162,6 +163,22 @@ class InMemoryRepo implements ArticleRepository {
 
   async listFilePaths(userId: string) {
     return this.rows.filter((row) => row.userId === userId && row.filePath).map((row) => row.filePath as string);
+  }
+
+  async listByUser(userId: string) {
+    return this.rows.filter((row) => row.userId === userId);
+  }
+
+  async updatePriority(articleId: string, userId: string, priority: string | null) {
+    const row = this.rows.find((item) => item.id === articleId && item.userId === userId);
+
+    if (row) {
+      row.priority = priority;
+    }
+  }
+
+  async listAuthors(articleId: string) {
+    return this.authors[articleId] ?? [];
   }
 }
 

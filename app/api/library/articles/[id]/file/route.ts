@@ -12,7 +12,7 @@ const SIGNED_URL_TTL = 600; // 10 min
 
 type RouteContext = { params: Promise<{ id: string }> };
 
-export async function GET(_request: NextRequest, context: RouteContext) {
+export async function GET(request: NextRequest, context: RouteContext) {
   const supabase = await createSupabaseServerClient();
   const {
     data: { user },
@@ -36,6 +36,12 @@ export async function GET(_request: NextRequest, context: RouteContext) {
 
   try {
     const url = await createSupabaseFileStore(supabase).signedUrl(article.filePath, SIGNED_URL_TTL);
+
+    // ?redirect=1 → redirection directe vers l'URL signée (lien « ouvrir le PDF »).
+    if (request.nextUrl.searchParams.get("redirect") === "1") {
+      return NextResponse.redirect(url);
+    }
+
     return NextResponse.json({ url, expiresIn: SIGNED_URL_TTL });
   } catch {
     return NextResponse.json({ error: "sign_failed" }, { status: 500 });

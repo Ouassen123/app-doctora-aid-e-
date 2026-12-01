@@ -29,6 +29,7 @@ class InMemoryRepo implements ArticleRepository {
       status: "saved",
       possibleDuplicateOf: record.possibleDuplicateOf,
       filePath: record.filePath,
+      priority: null,
       createdAt: new Date().toISOString(),
     };
   }
@@ -95,6 +96,22 @@ class InMemoryRepo implements ArticleRepository {
 
   async listFilePaths(userId: string) {
     return this.rows.filter((row) => row.userId === userId && row.filePath).map((row) => row.filePath as string);
+  }
+
+  async listByUser(userId: string) {
+    return this.rows.filter((row) => row.userId === userId);
+  }
+
+  async updatePriority(articleId: string, userId: string, priority: string | null) {
+    const row = this.rows.find((item) => item.id === articleId && item.userId === userId);
+
+    if (row) {
+      row.priority = priority;
+    }
+  }
+
+  async listAuthors(articleId: string) {
+    return this.authors[articleId] ?? [];
   }
 }
 
@@ -209,6 +226,20 @@ describe("saveArticleForUser", () => {
     expect(() => validateArticleInput({ ...baseInput, title: " " })).toThrow(ValidationError);
     expect(() => validateArticleInput({ ...baseInput, source: "wikipedia" })).toThrow(ValidationError);
     expect(() => validateArticleInput({ ...baseInput, year: 3000 })).toThrow(ValidationError);
+  });
+
+  it("updatePriority persiste par utilisateur et reste scopée au propriétaire", async () => {
+    const repo = new InMemoryRepo();
+    const saved = await saveArticleForUser(repo, USER_A, baseInput);
+
+    await repo.updatePriority(saved.article.id, USER_B, "essential");
+    expect(repo.rows[0].priority).toBeNull(); // B ne peut pas toucher l'article de A
+
+    await repo.updatePriority(saved.article.id, USER_A, "essential");
+    expect(repo.rows[0].priority).toBe("essential");
+
+    await repo.updatePriority(saved.article.id, USER_A, null);
+    expect(repo.rows[0].priority).toBeNull();
   });
 
   it("normalise les DOI (préfixe, casse) et les titres (accents, ponctuation)", () => {

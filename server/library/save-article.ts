@@ -15,6 +15,7 @@ export type LibraryArticleRow = {
   status: string;
   possibleDuplicateOf: string | null;
   filePath: string | null;
+  priority: string | null;
   createdAt: string;
 };
 
@@ -50,6 +51,9 @@ export type ArticleRepository = {
   deleteArticle(articleId: string, userId: string): Promise<void>;
   clearFilePath(articleId: string, userId: string): Promise<void>;
   listFilePaths(userId: string): Promise<string[]>;
+  listByUser(userId: string): Promise<LibraryArticleRow[]>;
+  updatePriority(articleId: string, userId: string, priority: string | null): Promise<void>;
+  listAuthors(articleId: string): Promise<string[]>;
 };
 
 export function isUniqueViolation(error: unknown): boolean {

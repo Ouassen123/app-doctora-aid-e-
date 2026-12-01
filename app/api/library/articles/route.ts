@@ -8,6 +8,26 @@ import { createSupabaseServerClient } from "@/server/supabase/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+export async function GET() {
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const repo = createArticleRepository(supabase);
+    const articles = await repo.listByUser(user.id);
+
+    return NextResponse.json({ articles });
+  } catch {
+    return NextResponse.json({ error: "list_failed" }, { status: 500 });
+  }
+}
+
 export async function POST(request: NextRequest) {
   const supabase = await createSupabaseServerClient();
   const {

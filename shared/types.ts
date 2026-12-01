@@ -229,6 +229,50 @@ export type LibraryAddCopy = {
   quotaExceededLabel: string;
 };
 
+export type PriorityLevelKey = "essential" | "very_relevant" | "complementary" | "advanced_research";
+
+export type LibraryListCopy = {
+  title: string;
+  loadingLabel: string;
+  emptyLabel: string;
+  errorLabel: string;
+  retryLabel: string;
+  pdfLabel: string;
+  duplicateHint: string;
+  openLabel: string;
+};
+
+export type LibraryDetailCopy = {
+  backLabel: string;
+  notFoundLabel: string;
+  authorsLabel: string;
+  noAuthorsLabel: string;
+  yearLabel: string;
+  doiLabel: string;
+  sourceLabel: string;
+  provenanceLabel: string;
+  abstractLabel: string;
+  noAbstractLabel: string;
+  addedAtLabel: string;
+  statusLabel: string;
+  statusLabels: Record<string, string>;
+  fileLabel: string;
+  openPdfLabel: string;
+  priorityTitle: string;
+  priorityHint: string;
+  priorityLabels: Record<PriorityLevelKey, string>;
+  prioritySavedLabel: string;
+  priorityErrorLabel: string;
+  retryLabel: string;
+  relevanceTitle: string;
+  relevanceSuggestedLabel: string;
+  noSignalLabel: string;
+  keywordMatchLabel: string;
+  thesisMatchLabel: string;
+  inTitleLabel: string;
+  inAbstractLabel: string;
+};
+
 export type DeleteAccountCopy = {
   buttonLabel: string;
   confirmLabel: string;
