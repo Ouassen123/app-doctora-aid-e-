@@ -373,6 +373,29 @@
           "finishedAtLabel": "Finished",
           "lastActivityLabel": "Last activity",
           "progressLabel": "Progress"
+        },
+        "analysis": {
+          "title": "Analysis sheet",
+          "loadingLabel": "Loading the sheet…",
+          "naLabel": "Not applicable",
+          "savingLabel": "saving…",
+          "savedLabel": "saved",
+          "saveErrorLabel": "save error",
+          "confirmLabel": "Confirm analysis",
+          "confirmedAtLabel": "Analyzed on",
+          "incompleteLabel": "Answer all 10 questions or mark them N/A to confirm.",
+          "questions": {
+            "problem": "What scientific problem does the article address?",
+            "objective": "What is the article's main objective?",
+            "methodology": "What methodology is used?",
+            "models": "Which models or algorithms are used?",
+            "results": "What are the main results?",
+            "limitations": "What limitations are identified?",
+            "learnings": "What did you learn from this reading?",
+            "thesis_use": "How is this article useful to your thesis?",
+            "reusable_ideas": "Which ideas are reusable in your work?",
+            "open_questions": "Which questions remain unanswered?"
+          }
         }
       }
     },

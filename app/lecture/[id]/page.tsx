@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { AnalysisSheet } from "@/components/analysis-sheet";
 import { AppShell } from "@/components/app-shell";
 import { ReadingWorkspace } from "@/components/reading-workspace";
 import { loadMessages } from "@/server/i18n";
@@ -42,12 +43,7 @@ export default async function ReadingPage({ params }: PageProps) {
         articleTitle={article.title}
         fileUrl={article.filePath ? `/api/library/articles/${article.id}/file?redirect=1` : null}
         copy={copy}
-        panel={
-          <div className="p-4">
-            <h2 className="text-sm font-bold">{copy.panelTitle}</h2>
-            <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">{copy.analysisSoonLabel}</p>
-          </div>
-        }
+        panel={<AnalysisSheet articleId={article.id} copy={copy.analysis} />}
       />
     </AppShell>
   );

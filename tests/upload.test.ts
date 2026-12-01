@@ -176,6 +176,13 @@ class InMemoryRepo implements ArticleRepository {
       row.priority = priority;
     }
   }
+  async updateStatus(articleId: string, userId: string, status: string) {
+    for (const r of this.rows) {
+      if (r.id === articleId && r.userId === userId) {
+        r.status = status;
+      }
+    }
+  }
 
   async listAuthors(articleId: string) {
     return this.authors[articleId] ?? [];

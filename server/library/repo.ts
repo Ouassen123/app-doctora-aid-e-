@@ -204,6 +204,18 @@ export function createArticleRepository(supabase: SupabaseClient): ArticleReposi
       }
     },
 
+    async updateStatus(articleId, userId, status) {
+      const { error } = await supabase
+        .from("scientific_articles")
+        .update({ status })
+        .eq("id", articleId)
+        .eq("user_id", userId);
+
+      if (error) {
+        throw error;
+      }
+    },
+
     async listAuthors(articleId) {
       const { data, error } = await supabase
         .from("article_authors")

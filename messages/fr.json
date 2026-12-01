@@ -373,6 +373,29 @@
           "finishedAtLabel": "Fin",
           "lastActivityLabel": "Dernière activité",
           "progressLabel": "Progression"
+        },
+        "analysis": {
+          "title": "Fiche d'analyse",
+          "loadingLabel": "Chargement de la fiche…",
+          "naLabel": "Non applicable",
+          "savingLabel": "enregistrement…",
+          "savedLabel": "enregistré",
+          "saveErrorLabel": "erreur d'enregistrement",
+          "confirmLabel": "Valider l'analyse",
+          "confirmedAtLabel": "Analysé le",
+          "incompleteLabel": "Répondez aux 10 questions ou marquez-les N/A pour valider.",
+          "questions": {
+            "problem": "Quel problème scientifique l'article traite-t-il ?",
+            "objective": "Quel est l'objectif principal de l'article ?",
+            "methodology": "Quelle méthodologie est utilisée ?",
+            "models": "Quels modèles ou algorithmes sont mobilisés ?",
+            "results": "Quels sont les résultats principaux ?",
+            "limitations": "Quelles sont les limites identifiées ?",
+            "learnings": "Qu'avez-vous appris de cette lecture ?",
+            "thesis_use": "En quoi cet article est-il utile à votre thèse ?",
+            "reusable_ideas": "Quelles idées sont réutilisables dans votre travail ?",
+            "open_questions": "Quelles questions restent sans réponse ?"
+          }
         }
       }
     },

@@ -53,6 +53,7 @@ export type ArticleRepository = {
   listFilePaths(userId: string): Promise<string[]>;
   listByUser(userId: string): Promise<LibraryArticleRow[]>;
   updatePriority(articleId: string, userId: string, priority: string | null): Promise<void>;
+  updateStatus(articleId: string, userId: string, status: string): Promise<void>;
   listAuthors(articleId: string): Promise<string[]>;
 };
 
