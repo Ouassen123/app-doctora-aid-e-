@@ -221,7 +221,13 @@
         "themeLabel": "Thème",
         "themePlaceholder": "Contenu du titre ou du résumé…",
         "sourceLabel": "Source",
-        "allSourcesLabel": "Toutes les sources"
+        "allSourcesLabel": "Toutes les sources",
+        "saveLabel": "Ajouter à ma bibliothèque",
+        "savingLabel": "Enregistrement…",
+        "savedLabel": "Enregistré dans votre bibliothèque.",
+        "alreadySavedLabel": "Déjà dans votre bibliothèque.",
+        "possibleDuplicateLabel": "Enregistré — doublon potentiel détecté.",
+        "saveErrorLabel": "L'enregistrement a échoué."
       }
     },
     "lecture": {

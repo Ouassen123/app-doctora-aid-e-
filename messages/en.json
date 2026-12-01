@@ -221,7 +221,13 @@
         "themeLabel": "Theme",
         "themePlaceholder": "Title or abstract content…",
         "sourceLabel": "Source",
-        "allSourcesLabel": "All sources"
+        "allSourcesLabel": "All sources",
+        "saveLabel": "Save to my library",
+        "savingLabel": "Saving…",
+        "savedLabel": "Saved to your library.",
+        "alreadySavedLabel": "Already in your library.",
+        "possibleDuplicateLabel": "Saved — possible duplicate detected.",
+        "saveErrorLabel": "Saving failed."
       }
     },
     "lecture": {

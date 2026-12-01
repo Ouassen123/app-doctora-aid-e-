@@ -5,7 +5,7 @@ import { createSupabaseAdminClient } from "@/server/supabase/admin";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 
 const USER_FILES_BUCKET = "user-files";
-const USER_TABLES = ["thesis_keywords", "doctoral_profiles"] as const;
+const USER_TABLES = ["thesis_keywords", "doctoral_profiles", "scientific_articles"] as const;
 
 async function listStoragePaths(admin: SupabaseClient, prefix: string): Promise<string[]> {
   const { data: entries, error } = await admin.storage.from(USER_FILES_BUCKET).list(prefix, { limit: 1000 });

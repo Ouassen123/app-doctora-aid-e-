@@ -177,6 +177,12 @@ export type LibrarySearchCopy = {
   themePlaceholder: string;
   sourceLabel: string;
   allSourcesLabel: string;
+  saveLabel: string;
+  savingLabel: string;
+  savedLabel: string;
+  alreadySavedLabel: string;
+  possibleDuplicateLabel: string;
+  saveErrorLabel: string;
 };
 
 export type DeleteAccountCopy = {

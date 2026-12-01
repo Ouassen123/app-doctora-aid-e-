@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 
+import { SaveArticleButton } from "@/components/save-article-button";
 import type { LibrarySearchCopy, SearchResponse, SourceName } from "@/shared/types";
 
 type LibrarySearchProps = {
@@ -200,6 +201,7 @@ export function LibrarySearch({ copy }: LibrarySearchProps) {
                       {item.url}
                     </a>
                   ) : null}
+                  <SaveArticleButton item={item} copy={copy} />
                 </div>
               </div>
             </li>

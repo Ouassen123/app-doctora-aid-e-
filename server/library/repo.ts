@@ -1,0 +1,135 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+import type { ArticleRepository, LibraryArticleRow, NewArticleRecord } from "@/server/library/save-article";
+
+const ARTICLE_COLUMNS = "id, user_id, source, source_id, doi, title, normalized_title, year, abstract, url, status, possible_duplicate_of, created_at";
+
+type ArticleDbRow = {
+  id: string;
+  user_id: string;
+  source: string;
+  source_id: string;
+  doi: string | null;
+  title: string;
+  normalized_title: string;
+  year: number | null;
+  abstract: string | null;
+  url: string | null;
+  status: string;
+  possible_duplicate_of: string | null;
+  created_at: string;
+};
+
+function toRow(row: ArticleDbRow): LibraryArticleRow {
+  return {
+    id: row.id,
+    userId: row.user_id,
+    source: row.source,
+    sourceId: row.source_id,
+    doi: row.doi,
+    title: row.title,
+    normalizedTitle: row.normalized_title,
+    year: row.year,
+    abstract: row.abstract,
+    url: row.url,
+    status: row.status,
+    possibleDuplicateOf: row.possible_duplicate_of,
+    createdAt: row.created_at,
+  };
+}
+
+export function createArticleRepository(supabase: SupabaseClient): ArticleRepository {
+  return {
+    async findByDoi(userId, doi) {
+      const { data, error } = await supabase
+        .from("scientific_articles")
+        .select(ARTICLE_COLUMNS)
+        .eq("user_id", userId)
+        .eq("doi", doi)
+        .maybeSingle();
+
+      if (error) {
+        throw error;
+      }
+
+      return data ? toRow(data as ArticleDbRow) : null;
+    },
+
+    async findBySourceId(userId, source, sourceId) {
+      const { data, error } = await supabase
+        .from("scientific_articles")
+        .select(ARTICLE_COLUMNS)
+        .eq("user_id", userId)
+        .eq("source", source)
+        .eq("source_id", sourceId)
+        .maybeSingle();
+
+      if (error) {
+        throw error;
+      }
+
+      return data ? toRow(data as ArticleDbRow) : null;
+    },
+
+    async findByTitleYear(userId, normalizedTitle, year) {
+      let query = supabase
+        .from("scientific_articles")
+        .select(ARTICLE_COLUMNS)
+        .eq("user_id", userId)
+        .eq("normalized_title", normalizedTitle);
+
+      query = year == null ? query.is("year", null) : query.eq("year", year);
+
+      const { data, error } = await query.order("created_at", { ascending: true }).limit(1).maybeSingle();
+
+      if (error) {
+        throw error;
+      }
+
+      return data ? toRow(data as ArticleDbRow) : null;
+    },
+
+    async insertArticle(record) {
+      const { data, error } = await supabase
+        .from("scientific_articles")
+        .insert({
+          user_id: record.userId,
+          source: record.source,
+          source_id: record.sourceId,
+          doi: record.doi,
+          title: record.title,
+          normalized_title: record.normalizedTitle,
+          year: record.year,
+          abstract: record.abstract,
+          url: record.url,
+          possible_duplicate_of: record.possibleDuplicateOf,
+        })
+        .select(ARTICLE_COLUMNS)
+        .single();
+
+      if (error) {
+        throw error;
+      }
+
+      return toRow(data as ArticleDbRow);
+    },
+
+    async insertAuthors(articleId, names) {
+      if (!names.length) {
+        return;
+      }
+
+      const { error } = await supabase.from("article_authors").insert(
+        names.map((name, index) => ({ article_id: articleId, name, position: index })),
+      );
+
+      if (error) {
+        throw error;
+      }
+    },
+
+    async deleteArticle(articleId) {
+      await supabase.from("scientific_articles").delete().eq("id", articleId);
+    },
+  };
+}
