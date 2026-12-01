@@ -60,11 +60,11 @@ development_status:
   epic-3-retrospective: optional
 
   epic-4: backlog
-  4-1-éditeur-de-notes-riche-avec-autosave: backlog
-  4-2-organisation-dossiers-catégories-tags-favoris: backlog
-  4-3-pièces-jointes-dans-les-notes: backlog
-  4-4-recherche-plein-texte: backlog
-  4-5-liens-note-article-idées-et-questions: backlog
+  4-1-éditeur-de-notes-riche-avec-autosave: review
+  4-2-organisation-dossiers-catégories-tags-favoris: review
+  4-3-pièces-jointes-dans-les-notes: review
+  4-4-recherche-plein-texte: review
+  4-5-liens-note-article-idées-et-questions: review
   epic-4-retrospective: optional
 
   epic-5: backlog

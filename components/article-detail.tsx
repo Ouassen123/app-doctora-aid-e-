@@ -11,6 +11,7 @@ type ArticleDetailProps = {
   article: LibraryArticleRow;
   authors: string[];
   relevance: RelevanceResult;
+  linkedNotes?: { id: string; title: string }[];
   copy: LibraryDetailCopy;
 };
 
@@ -51,7 +52,7 @@ function SignalItem({ signal, copy }: { signal: RelevanceSignal; copy: LibraryDe
   );
 }
 
-export function ArticleDetail({ article, authors, relevance, copy }: ArticleDetailProps) {
+export function ArticleDetail({ article, authors, relevance, linkedNotes = [], copy }: ArticleDetailProps) {
   const [priority, setPriority] = useState<string | null>(article.priority);
   const [saving, setSaving] = useState(false);
   const [savedTick, setSavedTick] = useState(false);
@@ -139,6 +140,20 @@ export function ArticleDetail({ article, authors, relevance, copy }: ArticleDeta
         <Field label={copy.abstractLabel}>
           {article.abstract ? <p className="leading-6">{article.abstract}</p> : <span className="text-[var(--muted)]">{copy.noAbstractLabel}</span>}
         </Field>
+
+        {linkedNotes.length > 0 ? (
+          <Field label={copy.linkedNotesLabel}>
+            <ul className="space-y-1">
+              {linkedNotes.map((n) => (
+                <li key={n.id} className="text-sm">
+                  <Link href="/notebook" className="text-[var(--accent)] hover:underline">
+                    {n.title || "—"}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Field>
+        ) : null}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">

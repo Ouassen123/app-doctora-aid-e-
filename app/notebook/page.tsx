@@ -1,6 +1,5 @@
 import { AppShell } from "@/components/app-shell";
-import { BadgeIA } from "@/components/badge-ia";
-import { EmptyState } from "@/components/empty-state";
+import { NotebookWorkspace } from "@/components/notebook-workspace";
 import { loadMessages } from "@/server/i18n";
 import { loadShellCopy } from "@/server/profile";
 
@@ -28,19 +27,16 @@ export default async function NotebookPage() {
           <p className="mt-3 max-w-3xl text-sm leading-6 text-[var(--muted)]">{page.description}</p>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-5">
+        <div className="hidden gap-4 lg:grid lg:grid-cols-5">
           {page.palette.map((item, index) => (
             <article key={item.title} className={`panel flex flex-col gap-3 p-5 ${colorClasses[index] ?? ""}`}>
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold">{item.title}</p>
-                {index === 4 ? <BadgeIA>Idée originale</BadgeIA> : null}
-              </div>
+              <p className="text-sm font-semibold">{item.title}</p>
               <p className="text-sm leading-6 text-inherit opacity-90">{item.description}</p>
             </article>
           ))}
         </div>
 
-        <EmptyState title="Notebook prêt pour la rédaction" description={page.hint} actionLabel="Créer une note" actionHref="/notebook" />
+        <NotebookWorkspace copy={page.workspace} />
       </section>
     </AppShell>
   );

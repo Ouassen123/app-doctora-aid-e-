@@ -325,7 +325,8 @@
         "thesisMatchLabel": "Terme du sujet de thèse correspondant : {term}",
         "inTitleLabel": "dans le titre",
         "inAbstractLabel": "dans le résumé",
-        "readLabel": "Lire / Analyser"
+        "readLabel": "Lire / Analyser",
+        "linkedNotesLabel": "Notes liées"
       }
     },
     "lecture": {
@@ -448,7 +449,47 @@
           "title": "Violet",
           "description": "Idées originales et contributions possibles."
         }
-      ]
+      ],
+      "workspace": {
+        "newLabel": "+ Note",
+        "untitledLabel": "Sans titre",
+        "searchPlaceholder": "Rechercher dans vos notes…",
+        "favoritesLabel": "Favoris",
+        "favoriteLabel": "Favori",
+        "ideaLabel": "Idée",
+        "questionLabel": "Question",
+        "folderPlaceholder": "Dossier…",
+        "tagsPlaceholder": "+ tag",
+        "categoryLabel": "Couleur :",
+        "categories": {
+          "problem": "Problème",
+          "discovery": "Découverte",
+          "concept": "À approfondir",
+          "definition": "Définition",
+          "idea": "Idée originale"
+        },
+        "selectLabel": "Sélectionnez une note ou créez-en une.",
+        "emptyLabel": "Aucune note.",
+        "deleteLabel": "Supprimer la note",
+        "savingLabel": "enregistrement…",
+        "savedLabel": "enregistré",
+        "saveErrorLabel": "erreur d'enregistrement",
+        "extras": {
+          "attachmentsTitle": "Pièces jointes",
+          "attachLabel": "Joindre",
+          "uploadingLabel": "envoi…",
+          "noAttachmentsLabel": "Aucune pièce jointe.",
+          "removeLabel": "Retirer",
+          "invalidFileLabel": "Seuls images et PDF sont acceptés.",
+          "tooLargeLabel": "Fichier trop volumineux.",
+          "quotaLabel": "Quota de stockage dépassé.",
+          "errorLabel": "Erreur d'envoi.",
+          "linksTitle": "Articles liés",
+          "noLinksLabel": "Aucun article lié.",
+          "linkPlaceholder": "Lier un article de votre bibliothèque…",
+          "unlinkLabel": "Délier"
+        }
+      }
     },
     "firstPaper": {
       "eyebrow": "First Paper",

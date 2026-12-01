@@ -245,6 +245,7 @@ export type LibraryListCopy = {
 export type LibraryDetailCopy = {
   backLabel: string;
   readLabel: string;
+  linkedNotesLabel: string;
   notFoundLabel: string;
   authorsLabel: string;
   noAuthorsLabel: string;
@@ -272,6 +273,43 @@ export type LibraryDetailCopy = {
   thesisMatchLabel: string;
   inTitleLabel: string;
   inAbstractLabel: string;
+};
+
+export type NoteExtrasCopy = {
+  attachmentsTitle: string;
+  attachLabel: string;
+  uploadingLabel: string;
+  noAttachmentsLabel: string;
+  removeLabel: string;
+  invalidFileLabel: string;
+  tooLargeLabel: string;
+  quotaLabel: string;
+  errorLabel: string;
+  linksTitle: string;
+  noLinksLabel: string;
+  linkPlaceholder: string;
+  unlinkLabel: string;
+};
+
+export type NotebookCopy = {
+  newLabel: string;
+  untitledLabel: string;
+  searchPlaceholder: string;
+  favoritesLabel: string;
+  favoriteLabel: string;
+  ideaLabel: string;
+  questionLabel: string;
+  folderPlaceholder: string;
+  tagsPlaceholder: string;
+  categoryLabel: string;
+  categories: Record<string, string>;
+  selectLabel: string;
+  emptyLabel: string;
+  deleteLabel: string;
+  savingLabel: string;
+  savedLabel: string;
+  saveErrorLabel: string;
+  extras: NoteExtrasCopy;
 };
 
 export type PdfViewerCopy = {

@@ -325,7 +325,8 @@
         "thesisMatchLabel": "Matching thesis title term: {term}",
         "inTitleLabel": "in title",
         "inAbstractLabel": "in abstract",
-        "readLabel": "Read / Analyze"
+        "readLabel": "Read / Analyze",
+        "linkedNotesLabel": "Linked notes"
       }
     },
     "lecture": {
@@ -448,7 +449,47 @@
           "title": "Purple",
           "description": "Original ideas and possible contributions."
         }
-      ]
+      ],
+      "workspace": {
+        "newLabel": "+ Note",
+        "untitledLabel": "Untitled",
+        "searchPlaceholder": "Search your notes…",
+        "favoritesLabel": "Favorites",
+        "favoriteLabel": "Favorite",
+        "ideaLabel": "Idea",
+        "questionLabel": "Question",
+        "folderPlaceholder": "Folder…",
+        "tagsPlaceholder": "+ tag",
+        "categoryLabel": "Color:",
+        "categories": {
+          "problem": "Problem",
+          "discovery": "Discovery",
+          "concept": "To deepen",
+          "definition": "Definition",
+          "idea": "Original idea"
+        },
+        "selectLabel": "Select a note or create one.",
+        "emptyLabel": "No notes.",
+        "deleteLabel": "Delete note",
+        "savingLabel": "saving…",
+        "savedLabel": "saved",
+        "saveErrorLabel": "save error",
+        "extras": {
+          "attachmentsTitle": "Attachments",
+          "attachLabel": "Attach",
+          "uploadingLabel": "uploading…",
+          "noAttachmentsLabel": "No attachments.",
+          "removeLabel": "Remove",
+          "invalidFileLabel": "Only images and PDFs are accepted.",
+          "tooLargeLabel": "File too large.",
+          "quotaLabel": "Storage quota exceeded.",
+          "errorLabel": "Upload error.",
+          "linksTitle": "Linked articles",
+          "noLinksLabel": "No linked articles.",
+          "linkPlaceholder": "Link an article from your library…",
+          "unlinkLabel": "Unlink"
+        }
+      }
     },
     "firstPaper": {
       "eyebrow": "First Paper",

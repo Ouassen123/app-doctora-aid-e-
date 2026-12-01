@@ -5,6 +5,8 @@ import { ArticleDetail } from "@/components/article-detail";
 import { loadMessages } from "@/server/i18n";
 import { computeRelevance } from "@/server/library/relevance";
 import { createArticleRepository } from "@/server/library/repo";
+import { createLinkRepository } from "@/server/notes/links";
+import { createNoteRepository } from "@/server/notes/notes";
 import { getDoctoralProfile, loadShellCopy } from "@/server/profile";
 import { createSupabaseServerClient } from "@/server/supabase/server";
 
@@ -37,6 +39,11 @@ export default async function ArticleDetailPage({ params }: PageProps) {
   }
 
   const authors = await repo.listAuthors(article.id);
+  const noteIds = await createLinkRepository(supabase).listNoteIds(article.id, user.id);
+  const notesRepo = createNoteRepository(supabase);
+  const linkedNotes = (await Promise.all(noteIds.map((nid) => notesRepo.findById(nid, user.id))))
+    .filter(Boolean)
+    .map((n) => ({ id: n!.id, title: n!.title }));
   const relevance = computeRelevance({
     articleTitle: article.title,
     articleAbstract: article.abstract,
@@ -46,7 +53,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
 
   return (
     <AppShell copy={shell} activeRouteKey="bibliotheque">
-      <ArticleDetail article={article} authors={authors} relevance={relevance} copy={messages.pages.bibliotheque.detail} />
+      <ArticleDetail article={article} authors={authors} relevance={relevance} linkedNotes={linkedNotes} copy={messages.pages.bibliotheque.detail} />
     </AppShell>
   );
 }
