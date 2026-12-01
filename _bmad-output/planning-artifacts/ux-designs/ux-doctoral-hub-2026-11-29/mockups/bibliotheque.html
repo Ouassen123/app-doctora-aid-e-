@@ -1,0 +1,57 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bibliothèque — DOCTORAL HUB</title><link rel="stylesheet" href="theme.css"></head>
+<body>
+<p class="mock-banner">MAQUETTE — bibliothèque & découverte (FR-12..17) · sources réelles uniquement · dédup visible</p>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">DOCTORAL <span>HUB</span></div>
+    <div class="nav-item">Accueil</div><div class="nav-item active">Bibliothèque</div><div class="nav-item">Lecture</div><div class="nav-item">Notebook</div><div class="nav-item">First Paper</div><div class="nav-item">Progression</div><div class="nav-item">Paramètres</div>
+  </aside>
+  <div>
+    <div class="topbar"><div class="search">Rechercher un article, une note… (⌘K)</div><span class="caption">☾</span><span class="caption">🔔</span><div class="avatar">RD</div></div>
+    <main>
+      <div class="toolbar">
+        <h1>Bibliothèque</h1>
+        <div style="display:flex;gap:10px"><button class="btn btn-secondary">+ Ajout manuel</button><button class="btn btn-primary">Importer un PDF</button></div>
+      </div>
+      <div class="tabs" style="margin-bottom:20px">
+        <div class="tab active">Ma liste (41)</div><div class="tab">Découvrir</div><div class="tab">En cours (3)</div><div class="tab">Analysés (23)</div>
+      </div>
+      <div class="card" style="margin-bottom:20px">
+        <div style="display:flex;gap:10px;margin-bottom:14px">
+          <input class="input" placeholder="Titre, auteur ou DOI…" style="flex:2">
+          <input class="input" placeholder="…ou recherche par mots-clés de thèse" style="flex:2">
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <select class="input" style="width:140px"><option>Année : toutes</option><option>2026</option><option>2025</option><option>2024+</option></select>
+          <select class="input" style="width:170px"><option>Sujet : tous</option><option>Digital Twins</option><option>GenAI</option><option>Complex Systems</option></select>
+          <select class="input" style="width:190px"><option>Source : toutes</option><option>OpenAlex</option><option>Crossref</option><option>Semantic Scholar</option></select>
+          <span class="badge b-gray">Sources : OpenAlex · Crossref · <span style="text-decoration:line-through">Semantic Scholar</span> indisponible</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="list-row">
+          <div style="flex:1"><b>Generative AI-Driven Digital Twins for Complex System Simulation</b>
+            <p class="small">M. Elara, T. Nguyen · 2025 · <span class="mono">doi:10.1109/…</span> · <span class="caption">OpenAlex</span></p></div>
+          <span class="badge b-ess">Essentiel</span><span class="b-gray tag-pill">non lu</span><button class="btn btn-secondary">Enregistrer</button>
+        </div>
+        <div class="list-row">
+          <div style="flex:1"><b>Counterfactual Reasoning in Self-Evolving Simulation Models</b>
+            <p class="small">A. Diallo et al. · 2024 · <span class="mono">doi:10.1016/…</span> · <span class="caption">Crossref</span></p></div>
+          <span class="badge b-hp">Hautement pertinent</span><span class="b-green tag-pill">en liste</span><button class="btn btn-ghost">Retirer</button>
+        </div>
+        <div class="list-row">
+          <div style="flex:1"><b>Large Language Models as Simulation Engines: A Survey</b>
+            <p class="small">K. Osei, L. Marchetti · 2025 · <span class="mono">doi:10.48550/…</span> · <span class="caption">Semantic Scholar</span></p></div>
+          <span class="badge b-comp">Complémentaire</span><span class="b-gray tag-pill">non lu</span><button class="btn btn-secondary">Enregistrer</button>
+        </div>
+        <div class="list-row">
+          <div style="flex:1"><b>Explainable AI for Autonomous Optimization of Complex Systems</b>
+            <p class="small">R. Duval · 2023 · <span class="mono">doi:10.1007/…</span> · <span class="caption">OpenAlex</span> · <span class="caption" style="color:var(--warning)">doublon possible — non fusionné</span></p></div>
+          <span class="badge b-adv">Recherche avancée</span><span class="b-green tag-pill">en liste</span><button class="btn btn-ghost">Retirer</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body></html>

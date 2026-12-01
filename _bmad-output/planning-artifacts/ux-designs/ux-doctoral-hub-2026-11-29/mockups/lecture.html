@@ -1,0 +1,41 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture — DOCTORAL HUB</title><link rel="stylesheet" href="theme.css">
+<style>.split{display:grid;grid-template-columns:55fr 45fr;height:calc(100vh - 110px)}.pdfpane{background:var(--muted);display:flex;flex-direction:column;align-items:center;padding:20px;overflow:auto}.page{background:#fff;width:100%;max-width:560px;min-height:640px;box-shadow:var(--shadow2);border-radius:4px;padding:48px 44px;color:#333}.fiche{border-left:1px solid var(--border);background:var(--card);overflow:auto;padding:20px 24px}.q{border-bottom:1px solid var(--border);padding:14px 0}.q label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}.q textarea{width:100%;border:none;background:transparent;font-family:var(--sans);font-size:14px;resize:vertical;color:var(--ink)}.na{font-size:11px;color:var(--ink3);float:right;cursor:pointer}</style></head>
+<body>
+<p class="mock-banner">MAQUETTE — workspace lecture desktop (FR-18..22) · split 55/45 · autosave visible · « Terminer l'analyse » bloqué tant que fiche incomplète</p>
+<div style="display:flex;align-items:center;gap:14px;padding:10px 20px;border-bottom:1px solid var(--border);background:var(--card)">
+  <a href="#" class="small">← Bibliothèque</a>
+  <div style="flex:1"><b>Generative AI-Driven Digital Twins…</b> <span class="badge b-ess" style="margin-left:8px">Essentiel</span></div>
+  <span class="b-hp tag-pill">en cours</span><span class="saved"><span class="dot"></span>Enregistré à 20:41</span>
+</div>
+<div class="split">
+  <div class="pdfpane">
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:14px">
+      <button class="btn btn-secondary">←</button><span class="small">Page <b>7</b> / 18</span><button class="btn btn-secondary">→</button>
+      <span class="caption">39 % · reprise p. 7</span>
+    </div>
+    <div class="page">
+      <p class="mono" style="font-size:11px;color:#888;margin-bottom:16px">p. 7 — 3.2 Architecture du jumeau auto-évolutif</p>
+      <p style="font-size:13px;line-height:1.7">The orchestration layer delegates scenario generation to the language model… <span style="background:#FBF3DB">counterfactual branches are scored against fidelity constraints</span> and rolled back when divergence exceeds the confidence envelope.</p>
+      <p style="font-size:13px;line-height:1.7;margin-top:14px">A <span style="background:#E6F4EC">self-evolving loop</span> periodically re-grounds the twin by replaying logged trajectories…</p>
+    </div>
+  </div>
+  <div class="fiche">
+    <div class="section-title"><h3>Fiche d'analyse</h3><span class="b-gray tag-pill">4/10 + 1 N/A</span></div>
+    <div class="q"><label>1. Quel problème ce papier traite-t-il ?</label><textarea rows="2">Dérive modèle↔système réel dans les DT classiques ; impossibilité de simuler des scénarios contrefactuels fiables.</textarea></div>
+    <div class="q"><label>2. Objectif de recherche ?</label><textarea rows="2" placeholder="Votre analyse…"></textarea></div>
+    <div class="q"><label>3. Méthodologie ?</label><textarea rows="2">Étude de cas industrielle + benchmark contre DT statique.</textarea></div>
+    <div class="q"><label>4. Modèles et algorithmes proposés ?</label><textarea rows="2">Orchestrateur LLM + boucle d'auto-évolution contrainte par score de fidélité.</textarea></div>
+    <div class="q"><label>5. Principaux résultats ?</label><textarea rows="2" placeholder="Votre analyse…"></textarea></div>
+    <div class="q"><label>6. Limites ?</label><textarea rows="2" placeholder="Votre analyse…"></textarea></div>
+    <div class="q"><label>7. Qu'ai-je appris ? <span class="na">marquer non applicable</span></label><textarea rows="2" disabled placeholder="— N/A —" style="color:var(--ink3)"></textarea></div>
+    <div class="q"><label>8. Utilité pour ma thèse ?</label><textarea rows="2" placeholder="Votre analyse…"></textarea></div>
+    <div class="q"><label>9. Idées réutilisables ?</label><textarea rows="2" placeholder="Votre analyse…"></textarea></div>
+    <div class="q"><label>10. Questions sans réponse ?</label><textarea rows="2" placeholder="Votre analyse…"></textarea></div>
+    <div style="display:flex;gap:10px;align-items:center;padding-top:16px">
+      <button class="btn btn-accent" disabled>Terminer l'analyse (6 restantes)</button>
+      <button class="btn btn-ghost">Ajouter une capture</button>
+    </div>
+  </div>
+</div>
+</body></html>

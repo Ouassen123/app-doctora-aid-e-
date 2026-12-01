@@ -1,0 +1,367 @@
+{
+  "brand": "DOCTORAL HUB",
+  "shell": {
+    "eyebrow": "Personal research workspace",
+    "title": "Your doctoral desk",
+    "description": "A multi-user foundation for reading, analyzing, and writing without mixing data.",
+    "status": "Technical base ready for authentication, profiles, and product modules.",
+    "profile": {
+      "eyebrow": "Connected profile",
+      "name": "Rida",
+      "role": "Pilot doctoral researcher",
+      "year": "Year 1",
+      "timezone": "Africa/Casablanca",
+      "thesis": "Self-evolving Digital Twin driven by Generative AI for counterfactual simulation and complex systems optimization",
+      "verification": "Email verified · consent ready",
+      "keywords": [
+        "Digital Twins",
+        "Generative AI",
+        "Large Language Models",
+        "Counterfactual Simulation",
+        "Self-Evolving Systems",
+        "Adaptive Modeling",
+        "Autonomous Optimization",
+        "Complex Systems",
+        "Explainable AI",
+        "Simulation and Decision Support"
+      ]
+    },
+    "themeLabel": "Theme",
+    "lightLabel": "Light",
+    "darkLabel": "Dark",
+    "signOutLabel": "Sign out",
+    "yearTag": "Year {year}"
+  },
+  "auth": {
+    "signIn": {
+      "eyebrow": "Secure access",
+      "title": "Sign in",
+      "lead": "Access your isolated doctoral workspace.",
+      "emailLabel": "Email address",
+      "passwordLabel": "Password",
+      "submitLabel": "Sign in",
+      "forgotPasswordLabel": "Forgot your password?",
+      "switchPrompt": "No account yet?",
+      "switchLink": "Create an account",
+      "verificationHint": "Email verification is required before the account is activated."
+    },
+    "signUp": {
+      "eyebrow": "Open enrollment",
+      "title": "Create your account",
+      "lead": "Registration creates an isolated workspace with mandatory email verification.",
+      "firstNameLabel": "First name",
+      "lastNameLabel": "Last name",
+      "yearLabel": "Doctoral year",
+      "yearOptions": ["1", "2", "3", "4"],
+      "emailLabel": "Email address",
+      "passwordLabel": "Password",
+      "submitLabel": "Create my account",
+      "verificationHint": "A verification email will be sent before dashboard access.",
+      "switchPrompt": "Already registered?",
+      "switchLink": "Sign in"
+    },
+    "reset": {
+      "eyebrow": "Forgot password",
+      "title": "Set a new password",
+      "lead": "Use the email link to register a new password.",
+      "passwordLabel": "New password",
+      "confirmPasswordLabel": "Confirm password",
+      "submitLabel": "Update password",
+      "successLabel": "Your password has been updated.",
+      "backLink": "Back to sign in",
+      "sessionHint": "This page should only be opened from the password recovery email link."
+    }
+  },
+  "onboarding": {
+    "eyebrow": "First sign-in",
+    "title": "Set up your doctoral profile",
+    "editTitle": "Edit your doctoral profile",
+    "lead": "Thesis, keywords, and timezone personalize your recommendations and reminders from day one.",
+    "thesisLabel": "Thesis topic",
+    "thesisPlaceholder": "Your thesis title",
+    "yearLabel": "Doctoral year",
+    "yearOptions": ["1", "2", "3", "4", "5", "6"],
+    "universityLabel": "University",
+    "laboratoryLabel": "Laboratory",
+    "timezoneLabel": "Timezone",
+    "timezoneHint": "Detected from your device; editable anytime.",
+    "keywordsLabel": "Scientific keywords",
+    "keywordsPlaceholder": "Type a keyword then Enter",
+    "keywordsAddLabel": "Add",
+    "keywordsHint": "At least one keyword — they feed the daily recommendation.",
+    "prefillNote": "Pre-filled for the pilot (thesis + keywords, Africa/Casablanca) — edit freely.",
+    "createSubmitLabel": "Save and continue",
+    "editSubmitLabel": "Save changes",
+    "savingLabel": "Saving…",
+    "savedLabel": "Profile saved."
+  },
+  "nav": {
+    "dashboard": {
+      "label": "Home",
+      "description": "Daily overview"
+    },
+    "bibliotheque": {
+      "label": "Library",
+      "description": "Search and discovery"
+    },
+    "lecture": {
+      "label": "Reading",
+      "description": "Resume the current PDF"
+    },
+    "notebook": {
+      "label": "Notebook",
+      "description": "Notes, tags, and favorites"
+    },
+    "firstPaper": {
+      "label": "First Paper",
+      "description": "Publication journey"
+    },
+    "progression": {
+      "label": "Progress",
+      "description": "Analytics and milestones"
+    },
+    "parametres": {
+      "label": "Settings",
+      "description": "Profile, goals, and notifications"
+    }
+  },
+  "landing": {
+    "eyebrow": "Doctoral research assistant",
+    "title": "Read, analyze, write. Every day.",
+    "lead": "DOCTORAL HUB helps each PhD student turn a daily reading habit into structured analysis and progress toward the first paper.",
+    "primaryCta": "Sign in",
+    "secondaryCta": "Create an account",
+    "highlights": [
+      {
+        "title": "Multi-user from V1",
+        "description": "Each doctoral student gets an isolated workspace with their own data and history."
+      },
+      {
+        "title": "Structured scientific analysis",
+        "description": "10 questions, complete or N/A answers, and a manual completion confirmation."
+      },
+      {
+        "title": "Installable PWA",
+        "description": "Smooth desktop and mobile reading with light/dark themes and an offline-ready base."
+      }
+    ],
+    "stats": [
+      {
+        "label": "North Star",
+        "value": "Genuinely analyzed papers",
+        "detail": "Opening or downloading a PDF never counts."
+      },
+      {
+        "label": "6-month pilot target",
+        "value": "150 papers",
+        "detail": "Analyzed papers stored in the pilot workspace."
+      },
+      {
+        "label": "12-month pilot target",
+        "value": "1 first paper",
+        "detail": "Submission of the pilot's first scientific paper."
+      }
+    ]
+  },
+  "pages": {
+    "dashboard": {
+      "eyebrow": "Home",
+      "title": "Dashboard",
+      "description": "Daily reading and analysis overview.",
+      "hint": "Real data will connect in later stories.",
+      "kpis": [
+        {
+          "label": "Today's objective",
+          "value": "1 paper",
+          "detail": "User-configurable daily reading target."
+        },
+        {
+          "label": "Completed analyses",
+          "value": "0",
+          "detail": "An analysis only counts after manual confirmation."
+        },
+        {
+          "label": "Reading streak",
+          "value": "0 days",
+          "detail": "Regularity remains the main progress signal."
+        }
+      ]
+    },
+    "bibliotheque": {
+      "eyebrow": "Library",
+      "title": "Scientific library",
+      "description": "Search, discovery, and article management.",
+      "hint": "OpenAlex, Crossref, and Semantic Scholar searches arrive in later modules.",
+      "sources": [
+        {
+          "title": "OpenAlex",
+          "description": "Open scientific metadata for search and recommendations."
+        },
+        {
+          "title": "Crossref",
+          "description": "DOIs, references, and bibliographic coverage.",
+          "accent": "DOI"
+        },
+        {
+          "title": "Semantic Scholar",
+          "description": "Semantic signals and publication relationships."
+        }
+      ]
+    },
+    "lecture": {
+      "eyebrow": "Reading",
+      "title": "Reading workspace",
+      "description": "PDF reading, progress, and structured analysis.",
+      "hint": "The PDF reader, annotations, and resume flow are prepared for the next phase.",
+      "analysisQuestions": [
+        "What problem does this paper address?",
+        "What is its research objective?",
+        "What methodology is used?",
+        "What models and algorithms are proposed?",
+        "What are the main results?",
+        "What are the limitations?",
+        "What did I learn?",
+        "What is useful for my thesis?",
+        "What ideas can I reuse?",
+        "What questions remain unanswered?"
+      ]
+    },
+    "notebook": {
+      "eyebrow": "Notebook",
+      "title": "Research notebook",
+      "description": "Notes, folders, tags, favorites, and screenshots.",
+      "hint": "The rich editor and article links will follow later.",
+      "palette": [
+        {
+          "title": "Red",
+          "description": "Scientific problems to address."
+        },
+        {
+          "title": "Green",
+          "description": "Important discoveries to keep."
+        },
+        {
+          "title": "Yellow",
+          "description": "Concepts to investigate."
+        },
+        {
+          "title": "Blue",
+          "description": "Definitions and theories."
+        },
+        {
+          "title": "Purple",
+          "description": "Original ideas and possible contributions."
+        }
+      ]
+    },
+    "firstPaper": {
+      "eyebrow": "First Paper",
+      "title": "First paper assistant",
+      "description": "Guided journey through the 15 scientific writing stages.",
+      "hint": "Each stage will validate its outputs before unlocking the next one.",
+      "steps": [
+        "Research topic definition",
+        "Literature review",
+        "Bibliographic comparison matrix",
+        "Research gap identification",
+        "Problem statement",
+        "Research questions",
+        "Scientific contributions",
+        "Proposed methodology",
+        "Proposed architecture",
+        "Experimental design",
+        "Results and discussion",
+        "Conclusion",
+        "References and citations",
+        "Journal or conference selection",
+        "Submission preparation"
+      ]
+    },
+    "progression": {
+      "eyebrow": "Progress",
+      "title": "Doctoral analytics",
+      "description": "Reading, writing, and thesis milestone indicators.",
+      "hint": "Charts and exports will come after the core product foundation.",
+      "metrics": [
+        {
+          "label": "Papers read / week",
+          "value": "0",
+          "detail": "Consistent weekly reading pace."
+        },
+        {
+          "label": "Notes created",
+          "value": "0",
+          "detail": "Notes linked to articles or ideas."
+        },
+        {
+          "label": "Gaps identified",
+          "value": "0",
+          "detail": "Searching for contribution opportunities."
+        },
+        {
+          "label": "FIRST PAPER progress",
+          "value": "0%",
+          "detail": "Progress through the submission journey."
+        }
+      ]
+    },
+    "parametres": {
+      "eyebrow": "Settings",
+      "title": "Preferences and account",
+      "description": "Doctoral profile, goals, notifications, and security.",
+      "hint": "Timezone, consent, and notification channels will be wired here.",
+      "sections": [
+        {
+          "title": "Doctoral profile",
+          "description": "Thesis title, scientific keywords, doctoral year, and timezone."
+        },
+        {
+          "title": "Notifications",
+          "description": "Web Push, email, then validated WhatsApp later on."
+        },
+        {
+          "title": "Security",
+          "description": "Email verification, consent, and account deletion."
+        },
+        {
+          "title": "Storage",
+          "description": "Evolutive quota and private documents per user."
+        }
+      ],
+      "danger": {
+        "title": "Account deletion",
+        "description": "Permanently deletes your account, research data, and files. This action is irreversible.",
+        "buttonLabel": "Delete my account",
+        "confirmLabel": "Confirm deletion",
+        "cancelLabel": "Cancel",
+        "deletingLabel": "Deleting…"
+      }
+    },
+    "admin": {
+      "eyebrow": "Admin console",
+      "title": "Administration console",
+      "description": "Isolated route reserved for the admin role.",
+      "hint": "Aggregated views and supervision tools will be added later.",
+      "tiles": [
+        {
+          "title": "Active users",
+          "value": "—"
+        },
+        {
+          "title": "Sensitive content",
+          "value": "Not accessible"
+        },
+        {
+          "title": "Aggregates only",
+          "value": "RLS preserved"
+        }
+      ]
+    },
+    "offline": {
+      "eyebrow": "Offline mode",
+      "title": "You are offline",
+      "description": "Already loaded sections remain accessible. Reconnect to sync your data.",
+      "hint": "The PWA base is installed; some product features will arrive later."
+    }
+  }
+}

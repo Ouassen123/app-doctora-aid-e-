@@ -1,0 +1,53 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progression — DOCTORAL HUB</title><link rel="stylesheet" href="theme.css">
+<style>.bar{display:flex;align-items:end;gap:6px;height:120px;border-bottom:1px solid var(--border);padding-top:10px}.bar div{flex:1;background:var(--navy-600);border-radius:4px 4px 0 0;min-height:4px}.bar div.gold{background:var(--gold-500)}.legend{display:flex;gap:16px;margin-top:8px}</style></head>
+<body>
+<p class="mock-banner">MAQUETTE — analytics (FR-47..51) · « analysé » défini au survol · export CSV V1</p>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">DOCTORAL <span>HUB</span></div>
+    <div class="nav-item">Accueil</div><div class="nav-item">Bibliothèque</div><div class="nav-item">Lecture</div><div class="nav-item">Notebook</div><div class="nav-item">First Paper</div><div class="nav-item active">Progression</div><div class="nav-item">Paramètres</div>
+  </aside>
+  <div>
+    <div class="topbar"><div class="search">Rechercher…</div><span class="caption">☾</span><span class="caption">🔔</span><div class="avatar">RD</div></div>
+    <main>
+      <div class="toolbar"><h1>Progression doctorale</h1><button class="btn btn-secondary">Exporter (CSV)</button></div>
+      <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px">
+        <div class="tile"><div class="num">23</div><div class="lbl">Analysés ce mois</div></div>
+        <div class="tile"><div class="num">86 %</div><div class="lbl">Constance 30 j</div></div>
+        <div class="tile"><div class="num">15</div><div class="lbl">Streak courant</div></div>
+        <div class="tile"><div class="num">2/15</div><div class="lbl">First Paper</div></div>
+      </div>
+      <div class="grid" style="grid-template-columns:1.5fr 1fr">
+        <div>
+          <div class="card" style="margin-bottom:20px">
+            <div class="section-title"><h3>Articles analysés / semaine</h3><span class="caption">analysé = fiche complète + confirmation</span></div>
+            <div class="bar"><div style="height:40%"></div><div style="height:65%"></div><div style="height:55%"></div><div style="height:80%" class="gold"></div><div style="height:71%" class="gold"></div></div>
+            <div class="legend caption"><span>S-44 → S-48</span><span style="margin-left:auto;color:var(--gold-600)">■ objectif : 7/sem</span></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:12px">Jalons doctoraux</h3>
+            <div class="step done"><div class="n">✓</div><div><b>20 articles analysés</b><p class="small">atteint le 24/11</p></div></div>
+            <div class="step current"><div class="n">50</div><div><b>50 articles analysés</b><p class="small">23/50 — en route</p></div></div>
+            <div class="step locked"><div class="n">🎓</div><div><b>Premier papier soumis</b><p class="small">étape 15 FIRST PAPER</p></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:20px">
+            <h3 style="margin-bottom:12px">Thèmes dominants</h3>
+            <p class="small" style="padding:6px 0">Digital Twins <span class="caption">· 9 art.</span></p><div class="progress" style="margin-bottom:8px"><div style="width:90%"></div></div>
+            <p class="small" style="padding:6px 0">Generative AI <span class="caption">· 7 art.</span></p><div class="progress" style="margin-bottom:8px"><div style="width:70%"></div></div>
+            <p class="small" style="padding:6px 0">Counterfactual Sim. <span class="caption">· 5 art.</span></p><div class="progress"><div style="width:50%"></div></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:12px">Gaps & questions ouvertes</h3>
+            <p class="small" style="padding:6px 0"><span class="hl-r">Problème</span> Évaluation contrefactuelle sans ground truth</p>
+            <p class="small" style="padding:6px 0"><span class="hl-j">Question</span> Fidélité vs diversité des scénarios ?</p>
+            <p class="small" style="padding:6px 0"><span class="hl-p">Idée</span> Score de rollback → métrique de confiance</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,165 @@
+export const supportedLocales = ["fr", "en"] as const;
+export type Locale = (typeof supportedLocales)[number];
+
+export const themeNames = ["light", "dark"] as const;
+export type ThemeName = (typeof themeNames)[number];
+
+export const shellRouteKeys = [
+  "dashboard",
+  "bibliotheque",
+  "lecture",
+  "notebook",
+  "firstPaper",
+  "progression",
+  "parametres",
+] as const;
+
+export type ShellRouteKey = (typeof shellRouteKeys)[number];
+
+export type ShellNavItem = {
+  key: ShellRouteKey;
+  href: string;
+  label: string;
+  description: string;
+};
+
+export type HeroStat = {
+  label: string;
+  value: string;
+  detail: string;
+};
+
+export type LandingHighlight = {
+  title: string;
+  description: string;
+};
+
+export type LandingCopy = {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  primaryCta: string;
+  secondaryCta: string;
+  highlights: LandingHighlight[];
+  stats: HeroStat[];
+};
+
+export type AuthCopy = {
+  signIn: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    emailLabel: string;
+    passwordLabel: string;
+    submitLabel: string;
+    forgotPasswordLabel: string;
+    switchPrompt: string;
+    switchLink: string;
+    verificationHint: string;
+  };
+  signUp: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    firstNameLabel: string;
+    lastNameLabel: string;
+    yearLabel: string;
+    yearOptions: string[];
+    emailLabel: string;
+    passwordLabel: string;
+    submitLabel: string;
+    verificationHint: string;
+    switchPrompt: string;
+    switchLink: string;
+  };
+  reset: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    passwordLabel: string;
+    confirmPasswordLabel: string;
+    submitLabel: string;
+    successLabel: string;
+    backLink: string;
+    sessionHint: string;
+  };
+};
+
+export type ShellProfileCopy = {
+  eyebrow: string;
+  name: string;
+  role: string;
+  year: string;
+  timezone: string;
+  thesis: string;
+  verification: string;
+  keywords: string[];
+};
+
+export type ShellProfileOverride = Partial<Pick<ShellProfileCopy, "name" | "year" | "timezone" | "thesis" | "keywords">>;
+
+export type DoctoralProfileValues = {
+  thesisTitle: string;
+  doctoralYear: string;
+  university: string;
+  laboratory: string;
+  timezone: string;
+  keywords: string[];
+};
+
+export const timezoneOptions = [
+  "Africa/Casablanca",
+  "Africa/Tunis",
+  "Africa/Algiers",
+  "Europe/Paris",
+  "Europe/Brussels",
+  "Europe/Geneva",
+  "America/Montreal",
+  "America/New_York",
+  "Asia/Dubai",
+  "UTC",
+] as const;
+
+export type DeleteAccountCopy = {
+  buttonLabel: string;
+  confirmLabel: string;
+  cancelLabel: string;
+  deletingLabel: string;
+};
+
+export type OnboardingCopy = {
+  eyebrow: string;
+  title: string;
+  editTitle: string;
+  lead: string;
+  thesisLabel: string;
+  thesisPlaceholder: string;
+  yearLabel: string;
+  yearOptions: string[];
+  universityLabel: string;
+  laboratoryLabel: string;
+  timezoneLabel: string;
+  timezoneHint: string;
+  keywordsLabel: string;
+  keywordsPlaceholder: string;
+  keywordsAddLabel: string;
+  keywordsHint: string;
+  prefillNote: string;
+  createSubmitLabel: string;
+  editSubmitLabel: string;
+  savingLabel: string;
+  savedLabel: string;
+};
+
+export type ShellCopy = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  status: string;
+  profile: ShellProfileCopy;
+  themeLabel: string;
+  lightLabel: string;
+  darkLabel: string;
+  signOutLabel: string;
+  nav: ShellNavItem[];
+};

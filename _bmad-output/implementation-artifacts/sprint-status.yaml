@@ -1,0 +1,97 @@
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when its first story starts (via build's sprint sync)
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; the status view surfaces open ones
+generated: 11-29-2026 12:00
+last_updated: 11-29-2026 12:00
+project: app doctora pour aidée
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+development_status:
+  epic-1: in-progress
+  1-1-initialisation-du-projet-socle-applicatif: review
+  1-2-inscription-et-vérification-d-email: review
+  1-3-connexion-session-et-réinitialisation-du-mot-de-passe: review
+  1-4-profil-doctoral-et-onboarding: review
+  1-5-suppression-de-compte-et-rôle-admin: review
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-recherche-unifiée-dans-les-sources-scientifiques: backlog
+  2-2-filtres-et-résultats: backlog
+  2-3-sauvegarde-en-liste-de-lecture-avec-déduplication: backlog
+  2-4-ajout-manuel-et-import-pdf-avec-quota: backlog
+  2-5-fiche-article-et-priorisation: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-viewer-pdf-en-vue-split: backlog
+  3-2-position-sauvegardée-reprise-et-statut: backlog
+  3-3-fiche-d-analyse-les-10-questions-et-la-complétion-manuelle: backlog
+  3-4-surlignage-sémantique-annotations-et-captures: backlog
+  3-5-lecture-mobile-tiroir-de-fiche: backlog
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-1-éditeur-de-notes-riche-avec-autosave: backlog
+  4-2-organisation-dossiers-catégories-tags-favoris: backlog
+  4-3-pièces-jointes-dans-les-notes: backlog
+  4-4-recherche-plein-texte: backlog
+  4-5-liens-note-article-idées-et-questions: backlog
+  epic-4-retrospective: optional
+
+  epic-5: backlog
+  5-1-objectifs-configurables-et-indicateurs: backlog
+  5-2-moteur-de-recommandation-v1-et-épinglage-quotidien: backlog
+  5-3-plan-du-jour-démarrer-reporter-compléter: backlog
+  5-4-activité-récente-et-dashboard-assemblé: backlog
+  epic-5-retrospective: optional
+
+  epic-6: backlog
+  6-1-parcours-des-15-étapes-avec-validation-séquentielle: backlog
+  6-2-capitalisation-du-corpus-analysé: backlog
+  6-3-assistance-ia-bornée-via-provider-abstrait: backlog
+  6-4-citations-et-bibliographie-exportable: backlog
+  epic-6-retrospective: optional
+
+  epic-7: backlog
+  7-1-préférences-canaux-et-consentement-par-fuseau: backlog
+  7-2-adaptateurs-notificationchannel-web-push-et-email: backlog
+  7-3-dispatch-pg_cron-avec-non-redondance: backlog
+  7-4-adaptateur-whatsapp-câblé-différé: backlog
+  epic-7-retrospective: optional
+
+  epic-8: backlog
+  8-1-analytics-de-lecture-et-thèmes: backlog
+  8-2-gaps-questions-et-jalons-doctoraux: backlog
+  8-3-export-csv-des-analytics: backlog
+  8-4-console-admin-agrégats-et-gestion-des-comptes: backlog
+  8-5-durcissement-qualité-et-déploiement-de-production: backlog
+  epic-8-retrospective: optional
