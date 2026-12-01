@@ -38,9 +38,9 @@ export default async function ReadingPage({ params }: PageProps) {
         {copy.backLabel}
       </Link>
       <ReadingWorkspace
+        articleId={article.id}
         articleTitle={article.title}
         fileUrl={article.filePath ? `/api/library/articles/${article.id}/file?redirect=1` : null}
-        fileError={false}
         copy={copy}
         panel={
           <div className="p-4">

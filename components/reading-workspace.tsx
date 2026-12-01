@@ -1,25 +1,126 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { PdfViewer } from "@/components/pdf-viewer";
 import type { ReadingCopy } from "@/shared/types";
 
+type ProgressState = {
+  lastPage: number;
+  pageCount: number | null;
+  status: "not_started" | "in_progress" | "finished";
+  startedAt: string | null;
+  lastActivityAt: string | null;
+  finishedAt: string | null;
+} | null;
+
 type ReadingWorkspaceProps = {
+  articleId: string;
   articleTitle: string;
   fileUrl: string | null;
-  fileError: boolean;
   copy: ReadingCopy;
   panel: React.ReactNode;
 };
 
-export function ReadingWorkspace({ articleTitle, fileUrl, fileError, copy, panel }: ReadingWorkspaceProps) {
+function fmt(iso: string | null): string {
+  return iso ? new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "—";
+}
+
+export function ReadingWorkspace({ articleId, articleTitle, fileUrl, copy, panel }: ReadingWorkspaceProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [progress, setProgress] = useState<ProgressState>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [pendingPage, setPendingPage] = useState<number | null>(null);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch(`/api/reading/${articleId}/progress`)
+      .then((r) => (r.ok ? r.json() : { progress: null }))
+      .then((data) => {
+        if (!cancelled) {
+          setProgress(data.progress ?? null);
+          setLoaded(true);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLoaded(true);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [articleId]);
+
+  const scheduleSave = useCallback(
+    (lastPage: number, pageCount?: number | null) => {
+      if (saveTimer.current) {
+        clearTimeout(saveTimer.current);
+      }
+
+      saveTimer.current = setTimeout(() => {
+        void fetch(`/api/reading/${articleId}/progress`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ lastPage, pageCount: pageCount ?? undefined }),
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (data?.progress) {
+              setProgress(data.progress);
+            }
+          })
+          .catch(() => undefined);
+      }, 800);
+    },
+    [articleId],
+  );
+
+  const onPageChange = useCallback(
+    (page: number) => {
+      setPendingPage(page);
+
+      if (progress?.status === "in_progress") {
+        scheduleSave(page, progress.pageCount);
+      }
+    },
+    [progress, scheduleSave],
+  );
+
+  const onDocumentReady = useCallback(
+    (numPages: number) => {
+      if (progress?.status === "in_progress") {
+        scheduleSave(pendingPage ?? progress.lastPage, numPages);
+      } else {
+        setProgress((p) => (p ? { ...p, pageCount: numPages } : p));
+      }
+    },
+    [progress, pendingPage, scheduleSave],
+  );
+
+  async function changeStatus(status: "in_progress" | "finished") {
+    const response = await fetch(`/api/reading/${articleId}/status`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status }),
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      setProgress(data.progress);
+    }
+  }
+
+  const status = progress?.status ?? "not_started";
+  const percent = progress?.pageCount ? Math.min(100, Math.round(((pendingPage ?? progress.lastPage) / progress.pageCount) * 100)) : null;
 
   return (
     <div className="flex h-[calc(100vh-8rem)] flex-col">
-      <div className="flex items-center justify-between gap-3 border-b border-[var(--line)] pb-3">
-        <h1 className="line-clamp-1 text-lg font-bold">{articleTitle}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-3">
+        <h1 className="line-clamp-1 min-w-0 flex-1 text-lg font-bold">{articleTitle}</h1>
         <button
           type="button"
           onClick={() => setDrawerOpen((v) => !v)}
@@ -29,14 +130,56 @@ export function ReadingWorkspace({ articleTitle, fileUrl, fileError, copy, panel
         </button>
       </div>
 
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--line)] py-2.5 text-xs">
+        <span className="rounded-full bg-[var(--surface-soft)] px-3 py-1 font-semibold">{copy.status.labels[status]}</span>
+        {percent !== null ? (
+          <span className="text-[var(--muted)]">
+            {copy.status.progressLabel} · {percent}%
+          </span>
+        ) : null}
+        {progress?.startedAt ? (
+          <span className="text-[var(--muted)]">
+            {copy.status.startedAtLabel} {fmt(progress.startedAt)}
+          </span>
+        ) : null}
+        {progress?.finishedAt ? (
+          <span className="text-[var(--muted)]">
+            {copy.status.finishedAtLabel} {fmt(progress.finishedAt)}
+          </span>
+        ) : null}
+        <div className="ml-auto">
+          {status === "not_started" ? (
+            <button type="button" onClick={() => void changeStatus("in_progress")} className="rounded-full bg-[var(--accent)] px-4 py-1.5 font-bold text-[var(--accent-contrast)] transition hover:opacity-90">
+              {copy.status.startLabel}
+            </button>
+          ) : status === "in_progress" ? (
+            <button type="button" onClick={() => void changeStatus("finished")} className="rounded-full border border-[var(--accent)]/50 px-4 py-1.5 font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)]/10">
+              {copy.status.finishLabel}
+            </button>
+          ) : (
+            <button type="button" onClick={() => void changeStatus("in_progress")} className="rounded-full bg-[var(--accent)] px-4 py-1.5 font-bold text-[var(--accent-contrast)] transition hover:opacity-90">
+              {copy.status.resumeLabel}
+            </button>
+          )}
+        </div>
+      </div>
+
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-0 lg:grid-cols-[minmax(0,3fr)_minmax(20rem,2fr)]">
         <section className="min-h-0 overflow-hidden">
-          {fileError ? (
-            <div className="flex h-full items-center justify-center p-6">
-              <p className="rounded-full border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-xs font-semibold text-rose-200">{copy.fileErrorLabel}</p>
-            </div>
-          ) : fileUrl ? (
-            <PdfViewer fileUrl={fileUrl} copy={copy.viewer} />
+          {fileUrl ? (
+            loaded ? (
+              <PdfViewer
+                fileUrl={fileUrl}
+                initialPage={progress?.lastPage ?? 1}
+                onPageChange={onPageChange}
+                onDocumentReady={onDocumentReady}
+                copy={copy.viewer}
+              />
+            ) : (
+              <div className="flex h-full items-center justify-center p-6">
+                <p className="text-xs text-[var(--muted)]">{copy.viewer.loadingLabel}</p>
+              </div>
+            )
           ) : (
             <div className="flex h-full items-center justify-center p-6">
               <p className="rounded-full border border-[var(--line)] bg-[var(--surface-soft)] px-4 py-2 text-xs text-[var(--muted)]">{copy.noPdfLabel}</p>

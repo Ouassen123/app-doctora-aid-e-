@@ -359,6 +359,20 @@
           "nextLabel": "Page suivante",
           "zoomInLabel": "Zoomer",
           "zoomOutLabel": "Dézoomer"
+        },
+        "status": {
+          "labels": {
+            "not_started": "Non commencé",
+            "in_progress": "En cours",
+            "finished": "Terminé"
+          },
+          "startLabel": "Démarrer la lecture",
+          "finishLabel": "Marquer terminé",
+          "resumeLabel": "Reprendre la lecture",
+          "startedAtLabel": "Début",
+          "finishedAtLabel": "Fin",
+          "lastActivityLabel": "Dernière activité",
+          "progressLabel": "Progression"
         }
       }
     },

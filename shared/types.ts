@@ -284,6 +284,17 @@ export type PdfViewerCopy = {
   zoomOutLabel: string;
 };
 
+export type ReadingStatusCopy = {
+  labels: Record<"not_started" | "in_progress" | "finished", string>;
+  startLabel: string;
+  finishLabel: string;
+  resumeLabel: string;
+  startedAtLabel: string;
+  finishedAtLabel: string;
+  lastActivityLabel: string;
+  progressLabel: string;
+};
+
 export type ReadingCopy = {
   backLabel: string;
   noPdfLabel: string;
@@ -291,6 +302,7 @@ export type ReadingCopy = {
   panelTitle: string;
   analysisSoonLabel: string;
   viewer: PdfViewerCopy;
+  status: ReadingStatusCopy;
 };
 
 export type DeleteAccountCopy = {
