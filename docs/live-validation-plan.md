@@ -100,6 +100,21 @@ porte un statut : ☐ à faire · ✅ réussi · ❌ échec · ⊘ non applicabl
 - [ ] Mobile : tiroir fiche lecture <lg, layouts responsives.
 - [ ] Audit logs : aucun secret dans les logs Vercel/Supabase (NFR-8).
 
+## Exécution automatisée
+
+`scripts/live-checks.mjs` couvre les contrôles #0-2, #4-6, #8-9, #11, #28-29, #34
+directement contre Supabase (PostgREST + Storage + rpc) — pas besoin du
+déploiement Next pour la couche RLS :
+
+```bash
+SUPABASE_URL=... SUPABASE_ANON_KEY=... \
+USER_A_EMAIL=... USER_A_PASSWORD=... USER_B_EMAIL=... USER_B_PASSWORD=... \
+node scripts/live-checks.mjs          # sortie 1 si un FAIL
+```
+
+`APP_URL` + `CRON_SECRET` activent en plus #28-29 ; `DESTRUCTIVE=1` +
+`THROWAWAY_*` préparent #38 (session navigateur requise pour le delete cookie-auth).
+
 ## Légende statuts
 
 ☐ = préparé, non exécuté — en attente de l'instance.
