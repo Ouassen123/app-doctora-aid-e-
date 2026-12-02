@@ -81,11 +81,11 @@ development_status:
   6-4-citations-et-bibliographie-exportable: review
   epic-6-retrospective: optional
 
-  epic-7: backlog
-  7-1-préférences-canaux-et-consentement-par-fuseau: backlog
-  7-2-adaptateurs-notificationchannel-web-push-et-email: backlog
-  7-3-dispatch-pg_cron-avec-non-redondance: backlog
-  7-4-adaptateur-whatsapp-câblé-différé: backlog
+  epic-7: review
+  7-1-préférences-canaux-et-consentement-par-fuseau: review
+  7-2-adaptateurs-notificationchannel-web-push-et-email: review
+  7-3-dispatch-pg_cron-avec-non-redondance: review
+  7-4-adaptateur-whatsapp-câblé-différé: review
   epic-7-retrospective: optional
 
   epic-8: backlog

@@ -1,9 +1,12 @@
 import { AppShell } from "@/components/app-shell";
 import { DeleteAccountButton } from "@/components/delete-account-button";
 import { EmptyState } from "@/components/empty-state";
+import { NotificationSettings } from "@/components/notification-settings";
 import { OnboardingForm } from "@/components/onboarding-form";
 import { buildOnboardingCopy, loadMessages } from "@/server/i18n";
+import { createNotificationRepository, ensureDefaults } from "@/server/notifications/preferences";
 import { getDoctoralProfile, loadShellCopy, profileToFormValues } from "@/server/profile";
+import { createSupabaseServerClient } from "@/server/supabase/server";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +16,12 @@ export default async function ParametresPage() {
   const page = messages.pages.parametres;
   const profile = await getDoctoralProfile();
   const initial = profileToFormValues(profile, messages);
+
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const notifState = user ? await ensureDefaults(createNotificationRepository(supabase), user.id) : null;
   const profileSection = page.sections[0];
   const otherSections = page.sections.slice(1);
 
@@ -43,6 +52,8 @@ export default async function ParametresPage() {
             </article>
           ))}
         </div>
+
+        {notifState ? <NotificationSettings initial={notifState} /> : null}
 
         <article className="panel space-y-3 border-rose-500/30 p-6">
           <h2 className="text-lg font-semibold text-rose-300">{page.danger.title}</h2>
