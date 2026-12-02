@@ -39,7 +39,7 @@ language plpgsql
 set search_path = public, storage
 as $$
 declare
-  owner uuid;
+  v_owner uuid;
   quota bigint;
   used bigint;
   incoming bigint;
@@ -51,7 +51,7 @@ begin
   -- Chemin attendu : user_{uuid}/<fichier>. Erreur nommée et contrôlée,
   -- jamais l'erreur de cast PostgreSQL brute.
   begin
-    owner := replace(split_part(new.name, '/', 1), 'user_', '')::uuid;
+    v_owner := replace(split_part(new.name, '/', 1), 'user_', '')::uuid;
   exception
     when invalid_text_representation or syntax_error then
       raise exception 'storage_invalid_path';
@@ -61,12 +61,12 @@ begin
     raise exception 'storage_invalid_path';
   end if;
 
-  perform pg_advisory_xact_lock(hashtext(owner::text));
+  perform pg_advisory_xact_lock(hashtext(v_owner::text));
 
   select coalesce(p.storage_quota_bytes, 2147483648)
     into quota
   from public.doctoral_profiles p
-  where p.user_id = owner;
+  where p.user_id = v_owner;
 
   if quota is null then
     quota := 2147483648;
@@ -76,7 +76,7 @@ begin
     into used
   from storage.objects o
   where o.bucket_id = 'user-files'
-    and split_part(o.name, '/', 1) = 'user_' || owner::text;
+    and split_part(o.name, '/', 1) = 'user_' || v_owner::text;
 
   incoming := coalesce((new.metadata ->> 'size')::bigint, 0);
 
