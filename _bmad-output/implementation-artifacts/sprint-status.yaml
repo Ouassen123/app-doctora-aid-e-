@@ -74,11 +74,11 @@ development_status:
   5-4-activité-récente-et-dashboard-assemblé: review
   epic-5-retrospective: optional
 
-  epic-6: backlog
-  6-1-parcours-des-15-étapes-avec-validation-séquentielle: backlog
-  6-2-capitalisation-du-corpus-analysé: backlog
-  6-3-assistance-ia-bornée-via-provider-abstrait: backlog
-  6-4-citations-et-bibliographie-exportable: backlog
+  epic-6: review
+  6-1-parcours-des-15-étapes-avec-validation-séquentielle: review
+  6-2-capitalisation-du-corpus-analysé: review
+  6-3-assistance-ia-bornée-via-provider-abstrait: review
+  6-4-citations-et-bibliographie-exportable: review
   epic-6-retrospective: optional
 
   epic-7: backlog
