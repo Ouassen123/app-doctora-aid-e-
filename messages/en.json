@@ -572,7 +572,34 @@
           "value": "0%",
           "detail": "Progress through the submission journey."
         }
-      ]
+      ],
+      "labels": {
+        "exportCsv": "Export CSV",
+        "statAnalyzed": "Analyzed articles",
+        "statAnalyzedDetail": "articles in the library",
+        "statPaper": "FIRST PAPER steps",
+        "statPaperDetail": "Manually validated steps",
+        "statGaps": "Identified gaps",
+        "statGapsDetail": "Tracked scientific gaps",
+        "statQuestions": "Open questions",
+        "statQuestionsDetail": "Research questions in progress",
+        "chartWeekly": "Analyzed articles — 12 weeks",
+        "chartMonthly": "Analyzed articles — 6 months",
+        "chartStatus": "Status distribution",
+        "chartThemes": "Dominant themes",
+        "seriesAnalyzed": "Analyzed",
+        "seriesOccurrences": "Occurrences",
+        "milestonesTitle": "Doctoral milestones",
+        "milestonesEmpty": "No milestone reached yet — the 50/100/150 articles and 5/10/15 FIRST PAPER thresholds appear here.",
+        "milestoneLabels": {
+          "analyzed": "analyzed articles",
+          "paper_step": "FIRST PAPER steps"
+        },
+        "gapsTitle": "Research gaps",
+        "gapsEmpty": "No gap recorded — limitations noted in your analyses will feed this list.",
+        "questionsTitle": "Research questions",
+        "questionsEmpty": "No question recorded — open questions from your analyses will feed this list."
+      }
     },
     "parametres": {
       "eyebrow": "Settings",
@@ -624,13 +651,61 @@
           "title": "Aggregates only",
           "value": "RLS preserved"
         }
-      ]
+      ],
+      "console": {
+        "accountsTitle": "Accounts",
+        "colEmail": "Email",
+        "colCreated": "Created",
+        "colLastSignIn": "Last sign-in",
+        "colStatus": "Status",
+        "colActions": "Actions",
+        "statusActive": "Active",
+        "statusSuspended": "Suspended",
+        "suspend": "Suspend",
+        "unsuspend": "Reactivate",
+        "reset": "Reset PWD",
+        "actionFailed": "Action failed",
+        "aggregatesOnly": "Aggregates only — no research content is exposed to the admin (ISO-3).",
+        "metricLabels": {
+          "users_total": "Accounts",
+          "users_active_7d": "Active 7d",
+          "articles_total": "Articles",
+          "analyses_total": "Analyses",
+          "notes_total": "Notes",
+          "papers_started": "Papers started",
+          "notifications_sent_7d": "Notifs 7d"
+        }
+      }
     },
     "offline": {
       "eyebrow": "Offline mode",
       "title": "You are offline",
       "description": "Already loaded sections remain accessible. Reconnect to sync your data.",
       "hint": "The PWA base is installed; some product features will arrive later."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Channels, schedules and reminder types — each setting is independent.",
+      "timezoneLabel": "Timezone",
+      "channelsTitle": "Channels",
+      "channelLabels": {
+        "webpush": "Web Push",
+        "email": "Email",
+        "whatsapp": "WhatsApp (soon)"
+      },
+      "consentedOn": "consented on",
+      "scheduleTitle": "Reminder schedule",
+      "typeLabels": {
+        "recommendation": "Daily recommendation",
+        "goal": "Goal reminder",
+        "resume": "Resume reading",
+        "notes": "Complete notes"
+      },
+      "phoneLabel": "Phone",
+      "phonePlaceholder": "+12125550123",
+      "phoneRequired": "A phone number is required to enable this channel.",
+      "saveError": "Save failed",
+      "footnote": "No goal-related reminder is sent on a day the goal is already reached. Every channel requires explicit, revocable consent."
     }
   }
 }

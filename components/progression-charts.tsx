@@ -15,21 +15,23 @@ import {
 } from "recharts";
 
 import type { MonthBucket, StatusCount, ThemeCount, WeekBucket } from "@/server/analytics/service";
+import type { MessageCatalog } from "@/server/i18n";
 
 type Props = {
   weekly: WeekBucket[];
   monthly: MonthBucket[];
   statuses: StatusCount[];
   themes: ThemeCount[];
+  copy: MessageCatalog["pages"]["progression"]["labels"];
 };
 
 const PALETTE = ["#6366f1", "#22c55e", "#eab308", "#3b82f6", "#a855f7", "#ef4444", "#14b8a6", "#f97316"];
 
-export function ProgressionCharts({ weekly, monthly, statuses, themes }: Props) {
+export function ProgressionCharts({ weekly, monthly, statuses, themes, copy }: Props) {
   return (
     <div className="grid gap-6 xl:grid-cols-2">
       <section className="panel p-5">
-        <h3 className="text-sm font-medium">Articles analysés — 12 semaines</h3>
+        <h3 className="text-sm font-medium">{copy.chartWeekly}</h3>
         <div className="mt-4 h-56">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={weekly}>
@@ -37,14 +39,14 @@ export function ProgressionCharts({ weekly, monthly, statuses, themes }: Props) 
               <XAxis dataKey="week" tickFormatter={(w: string) => w.slice(5)} fontSize={11} />
               <YAxis allowDecimals={false} fontSize={11} width={28} />
               <Tooltip />
-              <Bar dataKey="count" fill="#6366f1" radius={[4, 4, 0, 0]} name="Analysés" />
+              <Bar dataKey="count" fill="#6366f1" radius={[4, 4, 0, 0]} name={copy.seriesAnalyzed} />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </section>
 
       <section className="panel p-5">
-        <h3 className="text-sm font-medium">Articles analysés — 6 mois</h3>
+        <h3 className="text-sm font-medium">{copy.chartMonthly}</h3>
         <div className="mt-4 h-56">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={monthly}>
@@ -52,14 +54,14 @@ export function ProgressionCharts({ weekly, monthly, statuses, themes }: Props) 
               <XAxis dataKey="month" fontSize={11} />
               <YAxis allowDecimals={false} fontSize={11} width={28} />
               <Tooltip />
-              <Bar dataKey="count" fill="#22c55e" radius={[4, 4, 0, 0]} name="Analysés" />
+              <Bar dataKey="count" fill="#22c55e" radius={[4, 4, 0, 0]} name={copy.seriesAnalyzed} />
             </BarChart>
           </ResponsiveContainer>
         </div>
       </section>
 
       <section className="panel p-5">
-        <h3 className="text-sm font-medium">Répartition par statut</h3>
+        <h3 className="text-sm font-medium">{copy.chartStatus}</h3>
         <div className="mt-4 h-56">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
@@ -76,7 +78,7 @@ export function ProgressionCharts({ weekly, monthly, statuses, themes }: Props) 
       </section>
 
       <section className="panel p-5">
-        <h3 className="text-sm font-medium">Thèmes dominants</h3>
+        <h3 className="text-sm font-medium">{copy.chartThemes}</h3>
         <div className="mt-4 h-56">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={themes.slice(0, 8)} layout="vertical">
@@ -84,7 +86,7 @@ export function ProgressionCharts({ weekly, monthly, statuses, themes }: Props) 
               <XAxis type="number" allowDecimals={false} fontSize={11} />
               <YAxis type="category" dataKey="theme" fontSize={11} width={110} tickFormatter={(t: string) => (t.length > 16 ? `${t.slice(0, 15)}…` : t)} />
               <Tooltip />
-              <Bar dataKey="count" fill="#a855f7" radius={[0, 4, 4, 0]} name="Occurrences" />
+              <Bar dataKey="count" fill="#a855f7" radius={[0, 4, 4, 0]} name={copy.seriesOccurrences} />
             </BarChart>
           </ResponsiveContainer>
         </div>

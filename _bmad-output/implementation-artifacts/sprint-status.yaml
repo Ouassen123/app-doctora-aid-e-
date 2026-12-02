@@ -35,7 +35,7 @@ project_key: NOKEY
 tracking_system: file-system
 story_location: _bmad-output/implementation-artifacts
 development_status:
-  epic-1: in-progress
+  epic-1: review
   1-1-initialisation-du-projet-socle-applicatif: review
   1-2-inscription-et-vérification-d-email: review
   1-3-connexion-session-et-réinitialisation-du-mot-de-passe: review
@@ -43,7 +43,7 @@ development_status:
   1-5-suppression-de-compte-et-rôle-admin: review
   epic-1-retrospective: optional
 
-  epic-2: in-progress
+  epic-2: review
   2-1-recherche-unifiée-dans-les-sources-scientifiques: review
   2-2-filtres-et-résultats: review
   2-3-sauvegarde-en-liste-de-lecture-avec-déduplication: done
@@ -51,7 +51,7 @@ development_status:
   2-5-fiche-article-et-priorisation: review
   epic-2-retrospective: optional
 
-  epic-3: backlog
+  epic-3: review
   3-1-viewer-pdf-en-vue-split: review
   3-2-position-sauvegardée-reprise-et-statut: review
   3-3-fiche-d-analyse-les-10-questions-et-la-complétion-manuelle: review
@@ -59,7 +59,7 @@ development_status:
   3-5-lecture-mobile-tiroir-de-fiche: review
   epic-3-retrospective: optional
 
-  epic-4: backlog
+  epic-4: review
   4-1-éditeur-de-notes-riche-avec-autosave: review
   4-2-organisation-dossiers-catégories-tags-favoris: review
   4-3-pièces-jointes-dans-les-notes: review
@@ -67,7 +67,7 @@ development_status:
   4-5-liens-note-article-idées-et-questions: review
   epic-4-retrospective: optional
 
-  epic-5: backlog
+  epic-5: review
   5-1-objectifs-configurables-et-indicateurs: review
   5-2-moteur-de-recommandation-v1-et-épinglage-quotidien: review
   5-3-plan-du-jour-démarrer-reporter-compléter: review

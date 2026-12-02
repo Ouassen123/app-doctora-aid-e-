@@ -10,11 +10,6 @@ import { createSupabaseServerClient } from "@/server/supabase/server";
 
 export const dynamic = "force-dynamic";
 
-const MILESTONE_LABELS: Record<string, string> = {
-  analyzed: "articles analysés",
-  paper_step: "étapes FIRST PAPER",
-};
-
 export default async function ProgressionPage() {
   const messages = loadMessages();
   const shell = await loadShellCopy(messages);
@@ -30,6 +25,7 @@ export default async function ProgressionPage() {
   }
 
   const data = await loadAnalytics(createAnalyticsRepository(supabase), user.id);
+  const labels = page.labels;
 
   return (
     <AppShell copy={shell} activeRouteKey="progression">
@@ -49,25 +45,25 @@ export default async function ProgressionPage() {
         </div>
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <StatCard label="Articles analysés" value={String(data.totals.analyzed)} detail={`${data.totals.articles} articles dans la bibliothèque`} />
-          <StatCard label="Étapes FIRST PAPER" value={`${data.totals.paperSteps}/15`} detail="Étapes validées manuellement" />
-          <StatCard label="Gaps identifiés" value={String(data.gaps.length)} detail="Lacunes scientifiques suivies" />
-          <StatCard label="Questions ouvertes" value={String(data.questions.length)} detail="Questions de recherche en cours" />
+          <StatCard label={labels.statAnalyzed} value={String(data.totals.analyzed)} detail={`${data.totals.articles} ${labels.statAnalyzedDetail}`} />
+          <StatCard label={labels.statPaper} value={`${data.totals.paperSteps}/15`} detail={labels.statPaperDetail} />
+          <StatCard label={labels.statGaps} value={String(data.gaps.length)} detail={labels.statGapsDetail} />
+          <StatCard label={labels.statQuestions} value={String(data.questions.length)} detail={labels.statQuestionsDetail} />
         </div>
 
-        <ProgressionCharts weekly={data.weekly} monthly={data.monthly} statuses={data.statuses} themes={data.themes} />
+        <ProgressionCharts weekly={data.weekly} monthly={data.monthly} statuses={data.statuses} themes={data.themes} copy={labels} />
 
         <div className="grid gap-4 xl:grid-cols-3">
           <section className="panel p-5">
-            <h3 className="text-sm font-medium">Jalons doctoraux</h3>
+            <h3 className="text-sm font-medium">{labels.milestonesTitle}</h3>
             {data.milestones.length === 0 ? (
-              <p className="mt-3 text-sm text-[var(--muted)]">Aucun jalon atteint — les seuils 50/100/150 articles et 5/10/15 étapes FIRST PAPER s'affichent ici.</p>
+              <p className="mt-3 text-sm text-[var(--muted)]">{labels.milestonesEmpty}</p>
             ) : (
               <ul className="mt-3 space-y-2">
                 {data.milestones.map((m) => (
                   <li key={`${m.kind}-${m.value}`} className="flex items-center justify-between rounded-lg border border-[var(--line)] px-3 py-2 text-sm">
                     <span>
-                      {m.value} {MILESTONE_LABELS[m.kind] ?? m.kind}
+                      {m.value} {labels.milestoneLabels[m.kind as keyof typeof labels.milestoneLabels] ?? m.kind}
                     </span>
                     <span className="text-xs text-[var(--muted)]">{new Date(m.reachedAt).toLocaleDateString("fr-FR")}</span>
                   </li>
@@ -77,9 +73,9 @@ export default async function ProgressionPage() {
           </section>
 
           <section className="panel p-5">
-            <h3 className="text-sm font-medium">Gaps de recherche</h3>
+            <h3 className="text-sm font-medium">{labels.gapsTitle}</h3>
             {data.gaps.length === 0 ? (
-              <p className="mt-3 text-sm text-[var(--muted)]">Aucun gap enregistré — les limites relevées dans vos analyses les alimenteront.</p>
+              <p className="mt-3 text-sm text-[var(--muted)]">{labels.gapsEmpty}</p>
             ) : (
               <ul className="mt-3 space-y-2">
                 {data.gaps.slice(0, 8).map((g) => (
@@ -95,9 +91,9 @@ export default async function ProgressionPage() {
           </section>
 
           <section className="panel p-5">
-            <h3 className="text-sm font-medium">Questions de recherche</h3>
+            <h3 className="text-sm font-medium">{labels.questionsTitle}</h3>
             {data.questions.length === 0 ? (
-              <p className="mt-3 text-sm text-[var(--muted)]">Aucune question enregistrée — les questions ouvertes de vos analyses les alimenteront.</p>
+              <p className="mt-3 text-sm text-[var(--muted)]">{labels.questionsEmpty}</p>
             ) : (
               <ul className="mt-3 space-y-2">
                 {data.questions.slice(0, 8).map((q) => (

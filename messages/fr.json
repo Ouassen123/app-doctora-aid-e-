@@ -572,7 +572,34 @@
           "value": "0%",
           "detail": "Avancement du parcours de soumission."
         }
-      ]
+      ],
+      "labels": {
+        "exportCsv": "Exporter en CSV",
+        "statAnalyzed": "Articles analysés",
+        "statAnalyzedDetail": "articles dans la bibliothèque",
+        "statPaper": "Étapes FIRST PAPER",
+        "statPaperDetail": "Étapes validées manuellement",
+        "statGaps": "Gaps identifiés",
+        "statGapsDetail": "Lacunes scientifiques suivies",
+        "statQuestions": "Questions ouvertes",
+        "statQuestionsDetail": "Questions de recherche en cours",
+        "chartWeekly": "Articles analysés — 12 semaines",
+        "chartMonthly": "Articles analysés — 6 mois",
+        "chartStatus": "Répartition par statut",
+        "chartThemes": "Thèmes dominants",
+        "seriesAnalyzed": "Analysés",
+        "seriesOccurrences": "Occurrences",
+        "milestonesTitle": "Jalons doctoraux",
+        "milestonesEmpty": "Aucun jalon atteint — les seuils 50/100/150 articles et 5/10/15 étapes FIRST PAPER s'affichent ici.",
+        "milestoneLabels": {
+          "analyzed": "articles analysés",
+          "paper_step": "étapes FIRST PAPER"
+        },
+        "gapsTitle": "Gaps de recherche",
+        "gapsEmpty": "Aucun gap enregistré — les limites relevées dans vos analyses les alimenteront.",
+        "questionsTitle": "Questions de recherche",
+        "questionsEmpty": "Aucune question enregistrée — les questions ouvertes de vos analyses les alimenteront."
+      }
     },
     "parametres": {
       "eyebrow": "Paramètres",
@@ -624,13 +651,61 @@
           "title": "Agrégats uniquement",
           "value": "RLS conservé"
         }
-      ]
+      ],
+      "console": {
+        "accountsTitle": "Comptes",
+        "colEmail": "Email",
+        "colCreated": "Créé",
+        "colLastSignIn": "Dernière connexion",
+        "colStatus": "Statut",
+        "colActions": "Actions",
+        "statusActive": "Actif",
+        "statusSuspended": "Suspendu",
+        "suspend": "Suspendre",
+        "unsuspend": "Réactiver",
+        "reset": "Réinit. MDP",
+        "actionFailed": "Action échouée",
+        "aggregatesOnly": "Agrégats uniquement — aucun contenu de recherche n'est exposé à l'admin (ISO-3).",
+        "metricLabels": {
+          "users_total": "Comptes",
+          "users_active_7d": "Actifs 7 j",
+          "articles_total": "Articles",
+          "analyses_total": "Analyses",
+          "notes_total": "Notes",
+          "papers_started": "Papiers démarrés",
+          "notifications_sent_7d": "Notifs 7 j"
+        }
+      }
     },
     "offline": {
       "eyebrow": "Mode hors ligne",
       "title": "Vous êtes hors ligne",
       "description": "Les sections déjà chargées restent accessibles. Reconnectez-vous pour synchroniser les données.",
       "hint": "La base PWA est installée ; certaines fonctionnalités métier arriveront ensuite."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Canaux, horaires et types de rappels — chaque réglage est indépendant.",
+      "timezoneLabel": "Fuseau",
+      "channelsTitle": "Canaux",
+      "channelLabels": {
+        "webpush": "Web Push",
+        "email": "Email",
+        "whatsapp": "WhatsApp (bientôt)"
+      },
+      "consentedOn": "consenti le",
+      "scheduleTitle": "Horaires des rappels",
+      "typeLabels": {
+        "recommendation": "Recommandation du jour",
+        "goal": "Rappel d'objectif",
+        "resume": "Reprise de lecture",
+        "notes": "Compléter les notes"
+      },
+      "phoneLabel": "Téléphone",
+      "phonePlaceholder": "+212600000000",
+      "phoneRequired": "Le numéro est requis pour activer ce canal.",
+      "saveError": "Erreur de sauvegarde",
+      "footnote": "Aucun rappel lié à l'objectif n'est envoyé un jour où l'objectif est déjà atteint. Chaque canal exige un consentement explicite et révocable."
     }
   }
 }

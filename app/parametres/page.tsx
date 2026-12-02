@@ -1,6 +1,5 @@
 import { AppShell } from "@/components/app-shell";
 import { DeleteAccountButton } from "@/components/delete-account-button";
-import { EmptyState } from "@/components/empty-state";
 import { NotificationSettings } from "@/components/notification-settings";
 import { OnboardingForm } from "@/components/onboarding-form";
 import { buildOnboardingCopy, loadMessages } from "@/server/i18n";
@@ -53,7 +52,7 @@ export default async function ParametresPage() {
           ))}
         </div>
 
-        {notifState ? <NotificationSettings initial={notifState} /> : null}
+        {notifState ? <NotificationSettings initial={notifState} copy={messages.pages.notifications} /> : null}
 
         <article className="panel space-y-3 border-rose-500/30 p-6">
           <h2 className="text-lg font-semibold text-rose-300">{page.danger.title}</h2>
@@ -61,7 +60,6 @@ export default async function ParametresPage() {
           <DeleteAccountButton copy={page.danger} />
         </article>
 
-        <EmptyState title="Préférences à brancher" description={page.hint} actionLabel="Retour à l'accueil" actionHref="/dashboard" />
       </section>
     </AppShell>
   );

@@ -32,10 +32,10 @@ export default async function AdminPage() {
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">{page.title}</h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-[var(--muted)]">{page.description}</p>
         </div>
-        <p className="text-xs text-[var(--muted)]">Agrégats uniquement — aucun contenu de recherche n'est exposé à l'admin (ISO-3).</p>
+        <p className="text-xs text-[var(--muted)]">{page.console.aggregatesOnly}</p>
       </header>
 
-      <AdminConsole metrics={(metrics ?? {}) as Record<string, number>} users={(users ?? []) as AdminUser[]} />
+      <AdminConsole metrics={(metrics ?? {}) as Record<string, number>} users={(users ?? []) as AdminUser[]} copy={page.console} />
     </main>
   );
 }

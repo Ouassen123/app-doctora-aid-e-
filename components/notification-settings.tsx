@@ -2,26 +2,17 @@
 
 import { useState } from "react";
 
+import type { MessageCatalog } from "@/server/i18n";
 import type { ChannelRow, PreferencesRow, ReminderRow, ReminderType } from "@/server/notifications/types";
+
+type NotifCopy = MessageCatalog["pages"]["notifications"];
 
 type Props = {
   initial: { preferences: PreferencesRow; channels: ChannelRow[]; reminders: ReminderRow[] };
+  copy: NotifCopy;
 };
 
-const CHANNEL_LABELS: Record<string, string> = {
-  webpush: "Web Push",
-  email: "Email",
-  whatsapp: "WhatsApp (bientôt)",
-};
-
-const TYPE_LABELS: Record<ReminderType, string> = {
-  recommendation: "Recommandation du jour",
-  goal: "Rappel d'objectif",
-  resume: "Reprise de lecture",
-  notes: "Compléter les notes",
-};
-
-export function NotificationSettings({ initial }: Props) {
+export function NotificationSettings({ initial, copy }: Props) {
   const [prefs, setPrefs] = useState(initial.preferences);
   const [channels, setChannels] = useState(initial.channels);
   const [reminders, setReminders] = useState(initial.reminders);
@@ -37,7 +28,7 @@ export function NotificationSettings({ initial }: Props) {
 
     if (!response?.ok) {
       const data = response ? ((await response.json().catch(() => ({}))) as { error?: string }) : {};
-      setError(data.error === "phone_required" ? "Le numéro est requis pour activer ce canal." : "Erreur de sauvegarde");
+      setError(data.error === "phone_required" ? copy.phoneRequired : copy.saveError);
       return null;
     }
 
@@ -56,11 +47,11 @@ export function NotificationSettings({ initial }: Props) {
     <div className="panel space-y-5 p-6">
       <div>
         <h2 className="text-lg font-semibold">Notifications</h2>
-        <p className="text-sm leading-6 text-[var(--muted)]">Canaux, horaires et types de rappels — chaque réglage est indépendant. Fuseau : {prefs.timezone}.</p>
+        <p className="text-sm leading-6 text-[var(--muted)]">{copy.description} {copy.timezoneLabel} : {prefs.timezone}.</p>
       </div>
 
       <div className="space-y-3">
-        <h3 className="text-sm font-medium">Canaux</h3>
+        <h3 className="text-sm font-medium">{copy.channelsTitle}</h3>
         {(["webpush", "email", "whatsapp"] as const).map((name) => {
           const ch = channelRow(name);
           const activatable = name !== "whatsapp";
@@ -68,9 +59,9 @@ export function NotificationSettings({ initial }: Props) {
           return (
             <label key={name} className="flex items-center justify-between gap-3 rounded-xl border border-[var(--line)] px-4 py-3 text-sm">
               <span>
-                {CHANNEL_LABELS[name]}
+                {copy.channelLabels[name as keyof typeof copy.channelLabels]}
                 {ch?.enabled && ch.consentAt && (
-                  <span className="ml-2 text-xs text-[var(--muted)]">consenti le {new Date(ch.consentAt).toLocaleDateString("fr-FR")}</span>
+                  <span className="ml-2 text-xs text-[var(--muted)]">{copy.consentedOn} {new Date(ch.consentAt).toLocaleDateString("fr-FR")}</span>
                 )}
               </span>
               <input
@@ -90,26 +81,26 @@ export function NotificationSettings({ initial }: Props) {
         })}
 
         <div className="flex items-center gap-3 rounded-xl border border-[var(--line)] px-4 py-3 text-sm">
-          <span className="shrink-0">Téléphone</span>
+          <span className="shrink-0">{copy.phoneLabel}</span>
           <input
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             onBlur={() => put({ phone: phone.trim() || null })}
-            placeholder="+212600000000"
+            placeholder={copy.phonePlaceholder}
             className="w-full bg-transparent outline-none"
           />
         </div>
       </div>
 
       <div className="space-y-3">
-        <h3 className="text-sm font-medium">Horaires des rappels</h3>
+        <h3 className="text-sm font-medium">{copy.scheduleTitle}</h3>
         {(["recommendation", "goal", "resume", "notes"] as const).map((type) => {
           const r = reminderRow(type);
 
           return (
             <div key={type} className="flex items-center justify-between gap-3 rounded-xl border border-[var(--line)] px-4 py-3 text-sm">
-              <span className="min-w-0 flex-1 truncate">{TYPE_LABELS[type]}</span>
+              <span className="min-w-0 flex-1 truncate">{copy.typeLabels[type]}</span>
               <input
                 type="time"
                 value={r?.timeOfDay ?? "08:30"}
@@ -129,7 +120,7 @@ export function NotificationSettings({ initial }: Props) {
 
       {error && <p className="text-sm text-red-500">{error}</p>}
       <p className="text-xs leading-5 text-[var(--muted)]">
-        Aucun rappel lié à l'objectif n'est envoyé un jour où l'objectif est déjà atteint. Chaque canal exige un consentement explicite et révocable.
+        {copy.footnote}
       </p>
     </div>
   );
