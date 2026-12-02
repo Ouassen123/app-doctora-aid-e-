@@ -1,11 +1,13 @@
 import { redirect } from "next/navigation";
 
-import { BadgeIA } from "@/components/badge-ia";
-import { StatCard } from "@/components/stat-card";
+import { AdminConsole } from "@/components/admin-console";
 import { getCurrentUser } from "@/server/auth";
 import { loadMessages } from "@/server/i18n";
+import { createSupabaseServerClient } from "@/server/supabase/server";
 
 export const dynamic = "force-dynamic";
+
+type AdminUser = { id: string; email: string; created_at: string; last_sign_in_at: string | null; banned_until: string | null };
 
 export default async function AdminPage() {
   const messages = loadMessages();
@@ -16,25 +18,24 @@ export default async function AdminPage() {
     redirect("/dashboard");
   }
 
+  const supabase = await createSupabaseServerClient();
+  const [{ data: metrics }, { data: users }] = await Promise.all([
+    supabase.rpc("admin_platform_metrics"),
+    supabase.rpc("admin_list_users"),
+  ]);
+
   return (
     <main className="mx-auto flex min-h-screen max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
       <header className="panel space-y-4 p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">{page.eyebrow}</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight">{page.title}</h1>
-            <p className="mt-3 max-w-3xl text-sm leading-6 text-[var(--muted)]">{page.description}</p>
-          </div>
-          <BadgeIA>Route isolée</BadgeIA>
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">{page.eyebrow}</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight">{page.title}</h1>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-[var(--muted)]">{page.description}</p>
         </div>
-        <p className="text-sm leading-6 text-[var(--muted)]">{page.hint}</p>
+        <p className="text-xs text-[var(--muted)]">Agrégats uniquement — aucun contenu de recherche n'est exposé à l'admin (ISO-3).</p>
       </header>
 
-      <section className="grid gap-4 md:grid-cols-3">
-        {page.tiles.map((tile) => (
-          <StatCard key={tile.title} label={tile.title} value={tile.value} detail="Vue agrégée uniquement. Les données de recherche privées restent protégées par RLS." />
-        ))}
-      </section>
+      <AdminConsole metrics={(metrics ?? {}) as Record<string, number>} users={(users ?? []) as AdminUser[]} />
     </main>
   );
 }

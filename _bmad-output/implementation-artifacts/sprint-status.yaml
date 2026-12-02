@@ -88,10 +88,10 @@ development_status:
   7-4-adaptateur-whatsapp-câblé-différé: review
   epic-7-retrospective: optional
 
-  epic-8: backlog
-  8-1-analytics-de-lecture-et-thèmes: backlog
-  8-2-gaps-questions-et-jalons-doctoraux: backlog
-  8-3-export-csv-des-analytics: backlog
-  8-4-console-admin-agrégats-et-gestion-des-comptes: backlog
+  epic-8: review
+  8-1-analytics-de-lecture-et-thèmes: review
+  8-2-gaps-questions-et-jalons-doctoraux: review
+  8-3-export-csv-des-analytics: review
+  8-4-console-admin-agrégats-et-gestion-des-comptes: review
   8-5-durcissement-qualité-et-déploiement-de-production: backlog
   epic-8-retrospective: optional

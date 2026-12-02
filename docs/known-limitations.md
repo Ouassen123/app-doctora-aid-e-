@@ -75,3 +75,11 @@ dépassement de quota réel, URL signée expirant bien.
 `scientific_articles` (+ `article_authors` par cascade) et le storage
 `user_{uid}/`. **Chaque nouvelle table utilisateur devra y être ajoutée**
 ou couverte par cascade `auth.users`.
+
+## Epic 6-8 — réserves live requises
+- Migrations 0015-0018 (papers/sections/references, notifications, analytics, admin rpc) : RLS + security definer à vérifier sur instance Supabase réelle (tests croisés A/B obligatoires).
+- pg_cron : job `dispatch-notifications` à activer manuellement (voir 0016) + CRON_SECRET en env Vercel.
+- Transports réels : web-push (lib + clés VAPID) et email (SMTP/Resend) non branchés — adaptateurs prêts derrière l'interface, renvoient not_configured.
+- WhatsApp : activatable=false tant que Meta non validé (FR-46).
+- Export PDF analytics : différé V1 ultérieure (FR-51 — CSV livré).
+- E2E Playwright + audit AA + déploiement prod Vercel/Supabase UE (8.5) : à exécuter sur l'instance réelle — hors portée des tests unitaires vitest.
