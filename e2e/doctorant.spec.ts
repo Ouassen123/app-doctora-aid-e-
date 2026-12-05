@@ -26,31 +26,33 @@ test.describe("parcours doctorant", () => {
   });
 
   test("bibliothèque → ajout manuel → persistance après reload", async ({ page }) => {
-    await page.goto("/bibliotheque");
+    await page.goto("/bibliotheque", { waitUntil: "networkidle" });
     const title = `E2E Article ${Date.now()}`;
 
-    const titleInput = page.getByLabel(/titre/i).first();
-    if (await titleInput.isVisible()) {
-      await titleInput.fill(title);
-      await page.getByRole("button", { name: /ajouter|enregistrer/i }).first().click();
-      await page.reload();
-      await expect(page.getByText(title).first()).toBeVisible();
-    }
+    const form = page.locator("form").filter({ has: page.locator("input[required]") }).first();
+    await form.locator("input[required]").fill(title);
+    const saved = page.waitForResponse((r) => r.url().includes("/api/library/articles") && r.request().method() === "POST");
+    await form.locator("button[type=submit]").first().click();
+    expect((await saved).ok()).toBe(true);
+
+    await page.goto("/bibliotheque", { waitUntil: "networkidle" });
+    await expect(page.getByText(title).first()).toBeVisible();
   });
 
   test("notebook → création note → persistance", async ({ page }) => {
-    await page.goto("/notebook");
-    const createBtn = page.getByRole("button", { name: /nouvelle|créer|\+/i }).first();
+    await page.goto("/notebook", { waitUntil: "networkidle" });
+    const title = `Note E2E ${Date.now()}`;
 
-    if (await createBtn.isVisible()) {
-      await createBtn.click();
-      const editor = page.locator(".ProseMirror, [contenteditable]").first();
-      await expect(editor).toBeVisible({ timeout: 10_000 });
-      await editor.fill(`Note E2E ${Date.now()}`);
-      await page.waitForTimeout(3000); // autosave
-      await page.reload();
-      await expect(page.getByText(/Note E2E/).first()).toBeVisible();
-    }
+    const created = page.waitForResponse((r) => r.url().includes("/api/notes") && r.request().method() === "POST");
+    await page.locator("aside button").first().click();
+    expect((await created).ok()).toBe(true);
+
+    const saved = page.waitForResponse((r) => r.url().includes("/api/notes/") && r.request().method() === "PATCH");
+    await page.locator("section input").first().fill(title);
+    expect((await saved).ok()).toBe(true);
+
+    await page.goto("/notebook", { waitUntil: "networkidle" });
+    await expect(page.getByText(title).first()).toBeVisible();
   });
 
   test("first-paper → étape 1 : livrable + validation → étape 2 débloquée", async ({ page }) => {
@@ -67,17 +69,21 @@ test.describe("parcours doctorant", () => {
   });
 
   test("paramètres → toggle canal email → consentement persisté", async ({ page }) => {
-    await page.goto("/parametres");
-    const emailToggle = page.locator("input[type=checkbox]").first();
+    await page.goto("/parametres", { waitUntil: "networkidle" });
+    const toggle = () => page.locator("input[type=checkbox]").first();
+    await expect(toggle()).toBeVisible();
 
-    if (await emailToggle.isVisible()) {
-      const was = await emailToggle.isChecked();
-      await emailToggle.click();
-      await page.reload();
-      await expect(page.locator("input[type=checkbox]").first()).toBeChecked({ checked: !was });
-      // Restaure l'état initial
-      if (!was) await page.locator("input[type=checkbox]").first().click();
-    }
+    const was = await toggle().isChecked();
+    const saved = page.waitForResponse((r) => r.url().includes("/api/notifications/") && ["PATCH", "PUT", "POST"].includes(r.request().method()));
+    await toggle().click();
+    expect((await saved).ok()).toBe(true);
+
+    await page.goto("/parametres", { waitUntil: "networkidle" });
+    await expect(toggle()).toBeChecked({ checked: !was });
+
+    const restored = page.waitForResponse((r) => r.url().includes("/api/notifications/") && ["PATCH", "PUT", "POST"].includes(r.request().method()));
+    await toggle().click();
+    await restored;
   });
 
   test("progression → page charge les agrégats", async ({ page }) => {

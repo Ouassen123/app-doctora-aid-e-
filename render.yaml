@@ -1,0 +1,25 @@
+# Blueprint Render — DOCTORAL HUB (staging)
+# Render → New → Blueprint → pointer vers ce repo → les envVars "sync: false"
+# sont à remplir dans le dashboard Render (jamais dans Git).
+
+services:
+  - type: web
+    name: doctoral-hub
+    runtime: node
+    plan: free
+    buildCommand: pnpm install --frozen-lockfile && pnpm build
+    startCommand: pnpm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: CRON_SECRET
+        generateValue: true
