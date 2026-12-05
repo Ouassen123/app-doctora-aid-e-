@@ -33,7 +33,10 @@ export function buildShellCopy(messages: MessageCatalog, profileOverride?: Shell
     title: messages.shell.title,
     description: messages.shell.description,
     status: messages.shell.status,
-    profile: { ...messages.shell.profile, ...profileOverride },
+    profile: {
+      ...messages.shell.profile,
+      ...Object.fromEntries(Object.entries(profileOverride ?? {}).filter(([, value]) => value !== undefined)),
+    },
     themeLabel: messages.shell.themeLabel,
     lightLabel: messages.shell.lightLabel,
     darkLabel: messages.shell.darkLabel,

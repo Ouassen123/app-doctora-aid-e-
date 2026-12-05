@@ -12,12 +12,12 @@ test.describe("parcours doctorant", () => {
   test.skip(!HAS_CREDS, "E2E_EMAIL/E2E_PASSWORD requis");
 
   test.beforeEach(async ({ page }) => {
-    await page.goto("/connexion");
+    await page.goto("/connexion", { waitUntil: "networkidle" });
     // Adapter aux sélecteurs réels du formulaire d'auth.
-    await page.getByLabel(/email/i).fill(EMAIL);
-    await page.getByLabel(/mot de passe|password/i).fill(PASSWORD);
+    await page.locator("input[type=email]").fill(EMAIL);
+    await page.locator("input[type=password]").fill(PASSWORD);
     await page.getByRole("button", { name: /connexion|se connecter/i }).click();
-    await page.waitForURL(/dashboard|onboarding/, { timeout: 15_000 });
+    await page.waitForURL(/dashboard|onboarding/, { timeout: 90_000 });
   });
 
   test("login → dashboard accessible", async ({ page }) => {

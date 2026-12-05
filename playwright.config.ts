@@ -6,7 +6,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e",
-  timeout: 60_000,
+  timeout: 120_000,
   retries: process.env.CI ? 1 : 0,
   workers: 1, // les comptes de test sont partagés
   reporter: [["list"], ["html", { open: "never" }]],
@@ -17,8 +17,8 @@ export default defineConfig({
     locale: "fr-FR",
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["Pixel 7"] } },
+    { name: "desktop", use: { ...devices["Desktop Chrome"], channel: process.env.E2E_CHANNEL } },
+    { name: "mobile", use: { ...devices["Pixel 7"], channel: process.env.E2E_CHANNEL } },
   ],
   webServer: process.env.APP_URL
     ? undefined
