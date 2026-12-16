@@ -32,9 +32,19 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  const {
+  let {
     data: { user },
   } = await supabase.auth.getUser();
+
+  // Mode solo (dev local) : connexion automatique du compte fixe quand
+  // SOLO_EMAIL/SOLO_PASSWORD sont définis. Retirer les variables = login normal.
+  if (!user && process.env.SOLO_EMAIL && process.env.SOLO_PASSWORD) {
+    const { data } = await supabase.auth.signInWithPassword({
+      email: process.env.SOLO_EMAIL,
+      password: process.env.SOLO_PASSWORD,
+    });
+    user = data.user;
+  }
 
   const pathname = request.nextUrl.pathname;
   const isProtected = isProtectedPath(pathname);
