@@ -42,7 +42,7 @@ export async function createPushTransport(): Promise<PushTransport | null> {
   }
 
   const mod = await import("web-push");
-  const webpush = (mod as { default?: typeof mod }).default ?? mod;
+  const webpush: typeof mod.default = mod.default ?? (mod as unknown as typeof mod.default);
   webpush.setVapidDetails(process.env.VAPID_SUBJECT ?? "mailto:contact@doctoral-hub.app", publicKey, privateKey);
 
   return async (subscription, payload) => {
