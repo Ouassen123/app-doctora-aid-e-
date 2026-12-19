@@ -1,0 +1,15 @@
+
+> doctoral-hub@0.1.0 dev C:\Users\viet\Desktop\Doctora\APPDOC~1
+> next dev --webpack
+
+▲ Next.js 16.4.6 (webpack)
+- Local:         http://localhost:3000
+- Network:       http://172.18.240.1:3000
+- Environments: .env.local
+✓ Ready in 1462ms
+✓ Running next.config.mjs took 627ms
+○ (serwist) Serwist is disabled.
+○ (serwist) Serwist is disabled.
+Assertion failed: !_wcsnicmp(filename, dir, dirlen), file src\win\fs-event.c, line 72
+[?25h
+ ELIFECYCLE  Command failed with exit code 3221226505.

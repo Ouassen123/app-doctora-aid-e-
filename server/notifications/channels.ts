@@ -85,9 +85,11 @@ export class EmailChannel implements NotificationChannel {
 export class WhatsAppChannel implements NotificationChannel {
   readonly name = "whatsapp" as const;
   readonly requiresPhone = true;
-  readonly activatable = false; // phase V1 ultérieure
+  readonly activatable: boolean;
 
-  constructor(private readonly transport: WhatsAppTransport | null) {}
+  constructor(private readonly transport: WhatsAppTransport | null, enabled = false) {
+    this.activatable = enabled; // phase V1 ultérieure : WHATSAPP_ENABLED=1 requis
+  }
 
   async send(recipient: Recipient, payload: NotificationPayload): Promise<SendResult> {
     if (!this.activatable) {
@@ -113,10 +115,11 @@ export function createChannelRegistry(transports?: {
   push?: PushTransport | null;
   email?: EmailTransport | null;
   whatsapp?: WhatsAppTransport | null;
+  whatsappEnabled?: boolean;
 }): ChannelRegistry {
   return {
     webpush: new WebPushChannel(transports?.push ?? null),
     email: new EmailChannel(transports?.email ?? null),
-    whatsapp: new WhatsAppChannel(transports?.whatsapp ?? null),
+    whatsapp: new WhatsAppChannel(transports?.whatsapp ?? null, transports?.whatsappEnabled ?? false),
   };
 }

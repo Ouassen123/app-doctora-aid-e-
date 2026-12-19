@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { createChannelRegistry } from "@/server/notifications/channels";
+import { createEmailTransport, createPushTransport, createWhatsAppTransport } from "@/server/notifications/transports";
 import { dispatchReminder } from "@/server/notifications/dispatch";
 import { createNotificationRepository } from "@/server/notifications/preferences";
 import type { ReminderType } from "@/server/notifications/types";
@@ -30,7 +31,12 @@ export async function POST(request: NextRequest) {
     const outcome = await dispatchReminder(
       {
         repo,
-        channels: createChannelRegistry(),
+        channels: createChannelRegistry({
+          push: await createPushTransport(),
+          email: createEmailTransport(),
+          whatsapp: createWhatsAppTransport(),
+          whatsappEnabled: process.env.WHATSAPP_ENABLED === "1",
+        }),
         now,
         isDailyGoalReached: async (userId) => {
           const today = now.toISOString().slice(0, 10);

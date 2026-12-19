@@ -119,7 +119,9 @@ export async function setChannelConsent(
     throw new NotificationError("invalid_channel");
   }
 
-  if (enabled && !ACTIVATABLE[channel]) {
+  const activatable = channel === "whatsapp" ? process.env.WHATSAPP_ENABLED === "1" : ACTIVATABLE[channel];
+
+  if (enabled && !activatable) {
     throw new NotificationError("channel_not_activatable");
   }
 

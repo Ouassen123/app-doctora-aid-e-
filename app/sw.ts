@@ -29,3 +29,21 @@ const serwist = new Serwist({
 });
 
 serwist.addEventListeners();
+
+// Notifications push (rappels doctoraux) — payload {title, body, url}
+self.addEventListener("push", (event) => {
+  const data = event.data?.json() as { title?: string; body?: string; url?: string } | undefined;
+  event.waitUntil(
+    self.registration.showNotification(data?.title ?? "DOCTORAL HUB", {
+      body: data?.body ?? "",
+      icon: "/icon.svg",
+      data: { url: data?.url ?? "/" },
+    }),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data as { url?: string })?.url ?? "/";
+  event.waitUntil(self.clients.openWindow(url));
+});

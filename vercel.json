@@ -1,0 +1,10 @@
+{
+  "experimentalServices": {
+    "doctoral-hub": {
+      "type": "web",
+      "routePrefix": "/",
+      "framework": "nextjs",
+      "buildCommand": "pnpm install --frozen-lockfile && pnpm build"
+    }
+  }
+}

@@ -43,6 +43,55 @@ export function NotificationSettings({ initial, copy }: Props) {
   const channelRow = (name: string) => channels.find((c) => c.channel === name);
   const reminderRow = (type: ReminderType) => reminders.find((r) => r.reminderType === type);
 
+  // Abonnement web push réel : permission navigateur + enregistrement de
+  // l'endpoint côté serveur. Refus permission → consentement non activé.
+  async function subscribePush(): Promise<boolean> {
+    const vapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+
+    if (!vapidKey || !("serviceWorker" in navigator) || !("PushManager" in window)) {
+      return false;
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if (permission !== "granted") {
+      return false;
+    }
+
+    const padding = "=".repeat((4 - (vapidKey.length % 4)) % 4);
+    const b64 = (vapidKey + padding).replace(/-/g, "+").replace(/_/g, "/");
+    const appKey = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+
+    const registration = await navigator.serviceWorker.ready;
+    const subscription = await registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: appKey,
+    });
+    const key = subscription.toJSON() as { endpoint?: string; keys?: { p256dh?: string; auth?: string } };
+
+    if (!key.endpoint || !key.keys?.p256dh || !key.keys?.auth) {
+      return false;
+    }
+
+    const response = await fetch("/api/notifications/push-subscription", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ endpoint: key.endpoint, p256dh: key.keys.p256dh, auth: key.keys.auth }),
+    });
+
+    return response.ok;
+  }
+
+  async function unsubscribePush() {
+    const registration = await navigator.serviceWorker.ready.catch(() => null);
+    const subscription = await registration?.pushManager.getSubscription().catch(() => null);
+
+    if (subscription) {
+      await fetch(`/api/notifications/push-subscription?endpoint=${encodeURIComponent(subscription.endpoint)}`, { method: "DELETE" }).catch(() => null);
+      await subscription.unsubscribe().catch(() => null);
+    }
+  }
+
   return (
     <div className="panel space-y-5 p-6">
       <div>
@@ -72,6 +121,20 @@ export function NotificationSettings({ initial, copy }: Props) {
                   if (name === "whatsapp" && e.target.checked && !phone.trim()) {
                     await put({ phone: phone.trim() || undefined });
                   }
+
+                  if (name === "webpush") {
+                    if (e.target.checked) {
+                      const ok = await subscribePush().catch(() => false);
+
+                      if (!ok) {
+                        setError(copy.saveError);
+                        return;
+                      }
+                    } else {
+                      await unsubscribePush();
+                    }
+                  }
+
                   await put({ channel: { channel: name, enabled: e.target.checked } });
                 }}
                 className="h-4 w-4 accent-[var(--accent)]"
